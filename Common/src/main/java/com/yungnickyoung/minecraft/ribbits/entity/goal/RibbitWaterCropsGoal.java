@@ -9,6 +9,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -67,8 +68,8 @@ public class RibbitWaterCropsGoal extends Goal {
         this.targetCropPos = null;
 
         // Find the closest crop block that isn't fully grown
-        Optional<BlockPos> cropPos = BlockPos.findClosestMatch(this.ribbit.getOnPos(), (int) this.range, 5, blockPos ->
-                isValidCropBlock(this.ribbit.level(), blockPos, this.ribbit.level().getBlockState(blockPos)));
+        Optional<BlockPos> cropPos = this.ribbit.level().findBlocksInBoxByManhattanDistance(this.ribbit.getOnPos(), (int) this.range, 5)
+                .findFirst((blockPos, blockState) -> isValidCropBlock(this.ribbit.level(), blockPos, blockState));
 
         cropPos.ifPresent(blockPos -> this.targetCropPos = blockPos);
         return cropPos.isPresent();
@@ -146,10 +147,10 @@ public class RibbitWaterCropsGoal extends Goal {
     private static void tryGrowCropAtPos(Level level, BlockPos pos) {
         BlockState blockState = level.getBlockState(pos);
         if (blockState.is(BlockTags.CROPS) && blockState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
-            if (bonemealableBlock.isValidBonemealTarget(level, pos, blockState)) {
+            if (bonemealableBlock.isValidBonemealTarget(level, pos, blockState, BonemealSource.MOB)) {
                 if (level instanceof ServerLevel serverLevel) {
-                    if (bonemealableBlock.isBonemealSuccess(level, level.getRandom(), pos, blockState)) {
-                        bonemealableBlock.performBonemeal(serverLevel, level.getRandom(), pos, blockState);
+                    if (bonemealableBlock.isBonemealSuccess(level, level.getRandom(), pos, blockState, BonemealSource.MOB)) {
+                        bonemealableBlock.performBonemeal(serverLevel, level.getRandom(), pos, blockState, BonemealSource.MOB);
                         serverLevel.sendParticles(ParticleTypes.FALLING_WATER, pos.getX() + 0.5, pos.getY() + 0.6d, pos.getZ() + 0.5, 8, 0.0d, 0.0d, 0.0d, 0.0d);
                     }
                 }
@@ -160,7 +161,7 @@ public class RibbitWaterCropsGoal extends Goal {
     private static boolean isValidCropBlock(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
         return blockState.is(BlockTags.CROPS)
                 && blockState.getBlock() instanceof BonemealableBlock bonemealableBlock
-                && bonemealableBlock.isValidBonemealTarget(levelReader, blockPos, blockState);
+                && bonemealableBlock.isValidBonemealTarget(levelReader, blockPos, blockState, BonemealSource.MOB);
     }
 
     private Iterable<BlockPos> getNearbyPositions() {

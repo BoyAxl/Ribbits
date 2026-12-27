@@ -1,0 +1,9 @@
+{
+  "type": "ribbits:vegetation_block_feature",
+  "on_liquid_state_provider": {
+    "id": "ribbits:giant_lilypad"
+  },
+  "tries": 5,
+  "xz_spread": 2,
+  "y_spread": 1
+}

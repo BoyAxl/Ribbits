@@ -11,7 +11,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Beardifier;
-import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -37,7 +36,7 @@ public class EnhancedBeardifierHelper {
         ObjectList<EnhancedJigsawJunction> enhancedJunctionList = new ObjectArrayList<>(10);
         int chunkMinBlockX = chunkPos.getMinBlockX();
         int chunkMinBlockZ = chunkPos.getMinBlockZ();
-        List<StructureStart> structureStarts = structureManager.startsForStructure(chunkPos, structure -> structure instanceof YungJigsawStructure);
+        List<StructureStart> structureStarts = structureManager.startsForStructure(chunkPos.x(), chunkPos.z(), structure -> structure instanceof YungJigsawStructure);
         for (StructureStart structureStart : structureStarts) {
             EnhancedTerrainAdaptation structureTerrainAdaptation = ((YungJigsawStructure) structureStart.getStructure()).enhancedTerrainAdaptation;
 
@@ -125,16 +124,14 @@ public class EnhancedBeardifierHelper {
 
     /**
      * Computes the updated density value at the given point, accounting for noise contributions from the EnhancedBeardifierData.
-     * @param ctx the density FunctionContext
+     * @param x The block x-coordinate
+     * @param y The block y-coordinate
+     * @param z The block z-coordinate
      * @param density The originally computed vanilla density value at this position
      * @param data The {@link EnhancedBeardifierData} to be used in the computation of the new density value.
      * @return The new density value at the given location, accounting for additional noise contributions.
      */
-    public static double computeDensity(DensityFunction.FunctionContext ctx, double density, EnhancedBeardifierData data) {
-        int x = ctx.blockX();
-        int y = ctx.blockY();
-        int z = ctx.blockZ();
-
+    public static double computeDensity(int x, int y, int z, double density, EnhancedBeardifierData data) {
         for (EnhancedBeardifierRigid rigid : data.ribbits$getEnhancedPieces()) {
             BoundingBox pieceBoundingBox = rigid.pieceBoundingBox();
             EnhancedTerrainAdaptation pieceTerrainAdaptation = rigid.pieceTerrainAdaptation();

@@ -8,7 +8,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.StructureType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 
 /**
@@ -18,12 +17,11 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementTy
 public class StructureModule {
     public static final StructureType<YungJigsawStructure> YUNG_JIGSAW = () -> YungJigsawStructure.CODEC;
     public static final StructurePoolElementType<YungJigsawSinglePoolElement> YUNG_SINGLE_ELEMENT = () -> YungJigsawSinglePoolElement.CODEC;
-    public static final StructurePlacementType<EnhancedRandomSpread> ENHANCED_RANDOM_SPREAD = () -> EnhancedRandomSpread.CODEC;
 
     public static void init() {
         Registry.register(BuiltInRegistries.STRUCTURE_TYPE, RibbitsCommon.id("yung_jigsaw"), YUNG_JIGSAW);
         Registry.register(BuiltInRegistries.STRUCTURE_POOL_ELEMENT, RibbitsCommon.id("yung_single_element"), YUNG_SINGLE_ELEMENT);
-        Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, RibbitsCommon.id("enhanced_random_spread"), ENHANCED_RANDOM_SPREAD);
+        Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, RibbitsCommon.id("enhanced_random_spread"), EnhancedRandomSpread.CODEC);
     }
 
     /**

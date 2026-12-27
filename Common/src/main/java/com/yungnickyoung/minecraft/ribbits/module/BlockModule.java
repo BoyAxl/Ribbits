@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.Supplier;
 
@@ -31,7 +32,7 @@ public class BlockModule {
                            .ignitedByLava()
                            .sound(SoundType.WOOD)
                            .setId(RegisterHelper.blockKey("brown_toadstool"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
     public static final Supplier<Block> RED_TOADSTOOL = RegisterHelper.blockWithItem("red_toadstool", () -> new HugeMushroomBlock(
                    BlockBehaviour.Properties
@@ -42,7 +43,7 @@ public class BlockModule {
                            .ignitedByLava()
                            .sound(SoundType.WOOD)
                            .setId(RegisterHelper.blockKey("red_toadstool"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
     public static final Supplier<Block> TOADSTOOL_STEM = RegisterHelper.blockWithItem("toadstool_stem", () -> new HugeMushroomBlock(
                    BlockBehaviour.Properties
@@ -53,7 +54,7 @@ public class BlockModule {
                            .ignitedByLava()
                            .sound(SoundType.WOOD)
                            .setId(RegisterHelper.blockKey("toadstool_stem"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
     public static final Supplier<Block> SWAMP_LANTERN = RegisterHelper.blockWithItem("swamp_lantern", () -> new SwampLanternBlock(
                    BlockBehaviour.Properties
@@ -64,7 +65,7 @@ public class BlockModule {
                            .sound(SoundType.LANTERN)
                            .lightLevel(_ignored -> 15)
                            .noOcclusion()
-                           .pushReaction(PushReaction.DESTROY)
+                           .pushReaction(PushReaction.POPPED)
                            .setId(RegisterHelper.blockKey("swamp_lantern"))
         ));
 
@@ -75,7 +76,7 @@ public class BlockModule {
                         .instabreak()
                         .sound(SoundType.LILY_PAD)
                         .noOcclusion()
-                        .pushReaction(PushReaction.DESTROY)
+                        .pushReaction(PushReaction.POPPED)
                         .setId(RegisterHelper.blockKey("giant_lilypad"))
         ));
 
@@ -89,7 +90,7 @@ public class BlockModule {
                            .sound(SoundType.BIG_DRIPLEAF)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("swamp_daisy"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     public static final Supplier<Block> TOADSTOOL = RegisterHelper.blockWithItem("toadstool", () -> new ToadstoolBlock(
                    BlockBehaviour.Properties
@@ -100,7 +101,7 @@ public class BlockModule {
                            .sound(SoundType.SMALL_DRIPLEAF)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("toadstool"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     public static final Supplier<Block> MOSSY_OAK_PLANKS = RegisterHelper.blockWithItem("mossy_oak_planks", () -> new Block(
                    BlockBehaviour.Properties
@@ -111,15 +112,19 @@ public class BlockModule {
                            .sound(SoundType.WOOD)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("mossy_oak_planks"))
-        ));
+        ), properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
 
-    public static final Supplier<Block> MOSSY_OAK_PLANKS_SLAB = RegisterHelper.blockWithItem("mossy_oak_planks_slab", () -> new SlabBlock(mossyOakVariant("mossy_oak_planks_slab")));
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_SLAB = RegisterHelper.blockWithItem("mossy_oak_planks_slab", () -> new SlabBlock(mossyOakVariant("mossy_oak_planks_slab")),
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
 
-    public static final Supplier<Block> MOSSY_OAK_PLANKS_STAIRS = RegisterHelper.blockWithItem("mossy_oak_planks_stairs", () -> new StairBlock(MOSSY_OAK_PLANKS.get().defaultBlockState(), mossyOakVariant("mossy_oak_planks_stairs")));
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_STAIRS = RegisterHelper.blockWithItem("mossy_oak_planks_stairs", () -> new StairBlock(MOSSY_OAK_PLANKS.get().defaultBlockState(), mossyOakVariant("mossy_oak_planks_stairs")),
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
 
-    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE = RegisterHelper.blockWithItem("mossy_oak_planks_fence", () -> new FenceBlock(mossyOakVariant("mossy_oak_planks_fence")));
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE = RegisterHelper.blockWithItem("mossy_oak_planks_fence", () -> new FenceBlock(mossyOakVariant("mossy_oak_planks_fence")),
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
 
-    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE_GATE = RegisterHelper.blockWithItem("mossy_oak_planks_fence_gate", () -> new FenceGateBlock(WoodType.OAK, mossyOakVariant("mossy_oak_planks_fence_gate")));
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE_GATE = RegisterHelper.blockWithItem("mossy_oak_planks_fence_gate", () -> new FenceGateBlock(WoodType.OAK, mossyOakVariant("mossy_oak_planks_fence_gate")),
+            properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
 
     public static final Supplier<Block> MOSSY_OAK_DOOR = RegisterHelper.blockWithItem("mossy_oak_door", () -> DoorBlockAccessor.createDoorBlock(
                     BlockSetType.OAK,
@@ -130,10 +135,10 @@ public class BlockModule {
                             .strength(3.0f)
                             .noOcclusion()
                             .ignitedByLava()
-                            .pushReaction(PushReaction.DESTROY)
+                            .pushReaction(PushReaction.POPPED)
                             .sound(SoundType.WOOD)
                             .setId(RegisterHelper.blockKey("mossy_oak_door"))
-        ));
+        ), properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
 
     public static final Supplier<Block> UMBRELLA_LEAF = RegisterHelper.blockWithItem("umbrella_leaf", () -> new UmbrellaLeafBlock(
                    BlockBehaviour.Properties
@@ -144,7 +149,7 @@ public class BlockModule {
                            .ignitedByLava()
                            .sound(SoundType.SMALL_DRIPLEAF)
                            .setId(RegisterHelper.blockKey("umbrella_leaf"))
-        ));
+        ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 
     public static void init() {
         PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.get(), 5, 20);

@@ -9,8 +9,9 @@ import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.terrainadapt
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.Beardifier;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.DensityFunctions;
+import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
+import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -26,7 +27,7 @@ import java.util.List;
  * Runs after the default priority so the data survives other mods (such as YUNG's API) replacing the Beardifier.
  */
 @Mixin(value = Beardifier.class, priority = 1500)
-public abstract class BeardifierMixin implements DensityFunctions.BeardifierOrMarker, EnhancedBeardifierData {
+public abstract class BeardifierMixin implements EnhancedBeardifierData {
     /**
      * Both lists stay null unless a structure with enhanced terrain adaptation is nearby.
      */
@@ -44,20 +45,27 @@ public abstract class BeardifierMixin implements DensityFunctions.BeardifierOrMa
     }
 
     /**
-     * Vanilla skips {@link #compute} and fills with zeros when no vanilla-adapted structure is nearby.
+     * Vanilla only visits the blocks near its own adapted structures, so the enhanced density is added on top for the whole volume.
      */
-    @Inject(method = "fillArray", at = @At(value = "INVOKE", target = "Ljava/util/Arrays;fill([DD)V"), cancellable = true)
-    private void ribbits$fillArray(double[] output, DensityFunction.ContextProvider contextProvider, CallbackInfo ci) {
-        if (this.ribbits$enhancedPieces != null && this.ribbits$enhancedJunctions != null) {
-            DensityFunctions.BeardifierOrMarker.super.fillArray(output, contextProvider);
-            ci.cancel();
+    @Inject(method = "sampleVolume", at = @At("RETURN"))
+    private void ribbits$sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume, CallbackInfo ci) {
+        if (this.ribbits$enhancedPieces == null || this.ribbits$enhancedJunctions == null) return;
+
+        for (int z = 0; z < volume.sizeZ(); z++) {
+            for (int x = 0; x < volume.sizeX(); x++) {
+                for (int y = 0; y < volume.sizeY(); y++) {
+                    int index = volume.indexUnchecked(x, y, z);
+                    outputBuffer.set(index, (float) EnhancedBeardifierHelper.computeDensity(
+                            volume.blockX(x), volume.blockY(y), volume.blockZ(z), outputBuffer.get(index), this));
+                }
+            }
         }
     }
 
-    @Inject(method = "compute", at = @At("RETURN"), cancellable = true)
-    private void ribbits$calculateDensity(DensityFunction.FunctionContext ctx, CallbackInfoReturnable<Double> cir) {
+    @Inject(method = "sampleValue", at = @At("RETURN"), cancellable = true)
+    private void ribbits$sampleValue(SamplerContext context, int blockX, int blockY, int blockZ, CallbackInfoReturnable<Float> cir) {
         if (this.ribbits$enhancedPieces != null && this.ribbits$enhancedJunctions != null) {
-            cir.setReturnValue(EnhancedBeardifierHelper.computeDensity(ctx, cir.getReturnValue(), this));
+            cir.setReturnValue((float) EnhancedBeardifierHelper.computeDensity(blockX, blockY, blockZ, cir.getReturnValue(), this));
         }
     }
 

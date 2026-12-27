@@ -44,6 +44,8 @@ import java.util.*;
  * It is originally based on vanilla's Placer class within {@link JigsawPlacement}.
  */
 public class JigsawStructureAssembler {
+    private static final Identifier FEATURE_JIGSAW_NAME = Identifier.withDefaultNamespace("bottom");
+
     private final Settings settings;
 
     /**
@@ -269,8 +271,8 @@ public class JigsawStructureAssembler {
         MutableObject<BoxOctree> pieceOctree = pieceEntry.getBoxOctree();
 
         // Gather jigsaw block information
-        Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.info().state());
-        BlockPos jigsawBlockTargetPos = jigsawBlockInfo.info().pos().relative(direction);
+        Direction direction = JigsawBlock.getFrontFacing(jigsawBlockInfo.state());
+        BlockPos jigsawBlockTargetPos = jigsawBlockInfo.pos().relative(direction);
 
         // Adjustments for if the target block position is inside the current piece
         boolean isTargetInsideCurrentPiece = pieceBoundingBox.isInside(jigsawBlockTargetPos);
@@ -286,7 +288,7 @@ public class JigsawStructureAssembler {
                 jigsawBlockInfo,
                 jigsawBlockTargetPos,
                 pieceBoundingBox.minY(),
-                jigsawBlockInfo.info().pos(),
+                jigsawBlockInfo.pos(),
                 pieceOctree,
                 pieceEntry,
                 pieceEntry.getDepth());
@@ -399,7 +401,7 @@ public class JigsawStructureAssembler {
                 int candidateHeightAdjustments = 0;
                 if (this.settings.useExpansionHack && tempCandidateBoundingBox.getYSpan() <= 16) {
                     candidateHeightAdjustments = candidateJigsawBlocks.stream().mapToInt((pieceCandidateJigsawBlock) -> {
-                        if (!tempCandidateBoundingBox.isInside(pieceCandidateJigsawBlock.info().pos().relative(JigsawBlock.getFrontFacing(pieceCandidateJigsawBlock.info().state())))) {
+                        if (!tempCandidateBoundingBox.isInside(pieceCandidateJigsawBlock.pos().relative(JigsawBlock.getFrontFacing(pieceCandidateJigsawBlock.state())))) {
                             return 0;
                         }
 
@@ -414,9 +416,9 @@ public class JigsawStructureAssembler {
 
                 // Check each of the candidate's jigsaw blocks for a match
                 for (StructureTemplate.JigsawBlockInfo candidateJigsawBlock : candidateJigsawBlocks) {
-                    if (!JigsawBlock.canAttach(context.jigsawBlock, candidateJigsawBlock)) continue;
+                    if (!canAttach(context.jigsawBlock, candidateJigsawBlock)) continue;
 
-                    BlockPos candidateJigsawBlockPos = candidateJigsawBlock.info().pos();
+                    BlockPos candidateJigsawBlockPos = candidateJigsawBlock.pos();
                     BlockPos candidateJigsawBlockRelativePos = context.jigsawBlockTargetPos.subtract(candidateJigsawBlockPos);
 
                     // Get the rotated bounding box for the piece, offset by the relative position difference
@@ -435,7 +437,7 @@ public class JigsawStructureAssembler {
                     // Determine how much the candidate jigsaw block is off in the y direction.
                     // This will be needed to offset the candidate piece so that the jigsaw blocks line up properly.
                     int candidateJigsawBlockRelativeY = candidateJigsawBlockPos.getY();
-                    int candidateJigsawYOffsetNeeded = jigsawBlockRelativeY - candidateJigsawBlockRelativeY + JigsawBlock.getFrontFacing(context.jigsawBlock.info().state()).getStepY();
+                    int candidateJigsawYOffsetNeeded = jigsawBlockRelativeY - candidateJigsawBlockRelativeY + JigsawBlock.getFrontFacing(context.jigsawBlock.state()).getStepY();
 
                     // Determine how much we need to offset the candidate piece itself in order to have the jigsaw blocks aligned.
                     // Depends on if the placement of both pieces is rigid or not
@@ -650,6 +652,15 @@ public class JigsawStructureAssembler {
                 }
             }
         }
+    }
+
+    /**
+     * Feature elements have no jigsaw name since 26.3, and vanilla lets them attach to any target.
+     * Ribbit pools rely on the old "bottom" name, e.g. so that patches don't take the place of lamp posts.
+     */
+    private static boolean canAttach(StructureTemplate.JigsawBlockInfo source, StructureTemplate.JigsawBlockInfo candidate) {
+        return JigsawBlock.canAttach(source, candidate)
+                && (candidate.name() != null || source.target().equals(FEATURE_JIGSAW_NAME));
     }
 
     private static ResourceKey<StructureTemplatePool> readPoolKey(StructureTemplate.JigsawBlockInfo jigsawBlockInfo) {

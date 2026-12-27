@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 public class RegisterHelper {
     public static Identifier id(String name) {
@@ -35,8 +36,12 @@ public class RegisterHelper {
     }
 
     public static Supplier<Block> blockWithItem(String name, Supplier<Block> factory) {
+        return blockWithItem(name, factory, UnaryOperator.identity());
+    }
+
+    public static Supplier<Block> blockWithItem(String name, Supplier<Block> factory, UnaryOperator<Item.Properties> itemProperties) {
         Supplier<Block> block = block(name, factory);
-        item(name, () -> new BlockItem(block.get(), new Item.Properties().setId(itemKey(name)).useBlockDescriptionPrefix()));
+        item(name, () -> new BlockItem(block.get(), itemProperties.apply(new Item.Properties().setId(itemKey(name)).useBlockDescriptionPrefix())));
         return block;
     }
 

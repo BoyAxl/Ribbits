@@ -3,12 +3,12 @@ package com.yungnickyoung.minecraft.ribbits.module;
 import com.yungnickyoung.minecraft.ribbits.item.MaracaItem;
 import com.yungnickyoung.minecraft.ribbits.item.RibbitSpawnEggDispenseItemBehavior;
 import com.yungnickyoung.minecraft.ribbits.item.RibbitSpawnEggItem;
-import com.yungnickyoung.minecraft.ribbits.platform.PlatformHelper;
 import com.yungnickyoung.minecraft.ribbits.util.RegisterHelper;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.function.Supplier;
 
@@ -16,6 +16,7 @@ public class ItemModule {
     public static final Supplier<Item> GIANT_LILYPAD = RegisterHelper.item("giant_lilypad", () -> new PlaceOnWaterBlockItem(
             BlockModule.GIANT_LILYPAD.get(),
             new Item.Properties().setId(RegisterHelper.itemKey("giant_lilypad")).useBlockDescriptionPrefix()
+                    .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
     ));
 
     public static final Supplier<Item> RIBBIT_NITWIT_SPAWN_EGG = RegisterHelper.item("ribbit_nitwit_spawn_egg",
@@ -53,14 +54,6 @@ public class ItemModule {
     ));
 
     public static void init() {
-        PlatformHelper.addCompostable(BlockModule.SWAMP_DAISY.get().asItem(), 0.65F);
-        PlatformHelper.addCompostable(BlockModule.GIANT_LILYPAD.get().asItem(), 0.65F);
-        PlatformHelper.addCompostable(BlockModule.UMBRELLA_LEAF.get().asItem(), 0.65F);
-        PlatformHelper.addCompostable(BlockModule.TOADSTOOL.get().asItem(), 0.65F);
-        PlatformHelper.addCompostable(BlockModule.TOADSTOOL_STEM.get().asItem(), 0.85F);
-        PlatformHelper.addCompostable(BlockModule.BROWN_TOADSTOOL.get().asItem(), 0.85F);
-        PlatformHelper.addCompostable(BlockModule.RED_TOADSTOOL.get().asItem(), 0.85F);
-
         DispenseItemBehavior ribbitSpawnEggDispenseItemBehavior = new RibbitSpawnEggDispenseItemBehavior();
 
         DispenserBlock.registerBehavior(RIBBIT_NITWIT_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);

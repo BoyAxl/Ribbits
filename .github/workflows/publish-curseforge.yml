@@ -43,7 +43,7 @@ jobs:
 
           loaders: fabric
           game-versions: |
-            26.2
+            26.3
           java: 25
 
           curseforge-dependencies: |

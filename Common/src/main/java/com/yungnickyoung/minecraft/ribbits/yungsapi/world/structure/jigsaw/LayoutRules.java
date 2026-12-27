@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
@@ -38,7 +38,7 @@ public record LayoutRules(
     public static final Codec<LayoutRules> CODEC = RecordCodecBuilder.create(builder -> builder
             .group(
                     StructureTemplatePool.CODEC.fieldOf("house_pool").forGetter(LayoutRules::housePool),
-                    RegistryCodecs.homogeneousList(Registries.TEMPLATE_POOL).fieldOf("path_pools").forGetter(LayoutRules::pathPools),
+                    RegistryCodecs.holderSet(Registries.TEMPLATE_POOL).fieldOf("path_pools").forGetter(LayoutRules::pathPools),
                     ExtraCodecs.NON_NEGATIVE_INT.fieldOf("max_height_difference").forGetter(LayoutRules::maxHeightDifference),
                     ExtraCodecs.NON_NEGATIVE_INT.fieldOf("min_houses").forGetter(LayoutRules::minHouses),
                     Codec.STRING.listOf().optionalFieldOf("required_houses", List.of()).forGetter(LayoutRules::requiredHouses),

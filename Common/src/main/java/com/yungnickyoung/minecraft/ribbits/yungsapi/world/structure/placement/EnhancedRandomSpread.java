@@ -4,14 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.yungnickyoung.minecraft.ribbits.module.StructureModule;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.exclusion.EnhancedExclusionZone;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 import java.util.Optional;
 
@@ -51,9 +49,14 @@ public class EnhancedRandomSpread extends RandomSpreadStructurePlacement {
         this.enhancedExclusionZone = enhancedExclusionZone;
     }
 
+    /**
+     * Extending {@link RandomSpreadStructurePlacement} keeps /locate working, but its return type can't be narrowed.
+     * The cast is safe because this codec is only used to encode this same class.
+     */
     @Override
-    public StructurePlacementType<?> type() {
-        return StructureModule.ENHANCED_RANDOM_SPREAD;
+    @SuppressWarnings("unchecked")
+    public MapCodec<RandomSpreadStructurePlacement> codec() {
+        return (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) CODEC;
     }
 
     @Override

@@ -29,8 +29,7 @@ public class SiteSampler {
     }
 
     public boolean isValidBiome(BlockPos pos) {
-        return this.biomes.contains(this.context.biomeSource().getNoiseBiome(
-                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()),
-                this.context.randomState().sampler()));
+        return this.biomes.contains(this.context.biomeResolver().getNoiseBiome(
+                QuartPos.fromBlock(pos.getX()), QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ())));
     }
 }

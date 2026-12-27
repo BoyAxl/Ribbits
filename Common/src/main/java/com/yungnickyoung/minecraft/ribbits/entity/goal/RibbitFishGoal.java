@@ -115,7 +115,8 @@ public class RibbitFishGoal extends Goal {
     }
 
     private Optional<FishingSpot> findFishingSpot() {
-        Optional<BlockPos> waterPos = BlockPos.findClosestMatch(this.ribbit.getOnPos(), (int) this.range, 5, this::isValidWaterPos);
+        Optional<BlockPos> waterPos = this.ribbit.level().findBlocksInBoxByManhattanDistance(this.ribbit.getOnPos(), (int) this.range, 5)
+                .findFirst((pos, blockState) -> this.isValidWaterPos(pos));
         return waterPos.flatMap(pos -> this.findDryFishingPos(pos).map(dryPos -> new FishingSpot(pos, dryPos)));
     }
 

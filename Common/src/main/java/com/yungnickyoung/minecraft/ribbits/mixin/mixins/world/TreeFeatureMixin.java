@@ -3,11 +3,12 @@ package com.yungnickyoung.minecraft.ribbits.mixin.mixins.world;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.YungJigsawStructure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
@@ -31,12 +32,12 @@ public abstract class TreeFeatureMixin {
     private static final int ribbits$PATH_MARGIN = 1;
 
     @Inject(method = "place", at = @At("HEAD"), cancellable = true)
-    private void ribbits$keepVillagesClear(FeaturePlaceContext<TreeConfiguration> context, CallbackInfoReturnable<Boolean> cir) {
-        if (!(context.level() instanceof WorldGenRegion region)) return;
+    private void ribbits$keepVillagesClear(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin, CallbackInfoReturnable<Boolean> cir) {
+        if (!(level instanceof WorldGenRegion region)) return;
 
-        BlockPos origin = context.origin();
+        ChunkPos chunkPos = ChunkPos.containing(origin);
         StructureManager structureManager = region.getLevel().structureManager().forWorldGenRegion(region);
-        for (StructureStart start : structureManager.startsForStructure(ChunkPos.containing(origin), structure -> structure instanceof YungJigsawStructure)) {
+        for (StructureStart start : structureManager.startsForStructure(chunkPos.x(), chunkPos.z(), structure -> structure instanceof YungJigsawStructure)) {
             for (StructurePiece piece : start.getPieces()) {
                 if (ribbits$isTooClose(piece, origin)) {
                     cir.setReturnValue(false);

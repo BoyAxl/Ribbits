@@ -1,3 +1,11 @@
+# Ribbits Fabric 26.3.x - 1.0.6
+
+## 🚀 Minecraft 26.3
+
+- ⬆️ Ported Ribbits to **Fabric for Minecraft 26.3**.
+- 🏡 Ribbit villages keep the same layouts as in 26.2.
+- 💾 Worlds with Ribbit villages from 26.2 still load.
+
 # Ribbits Fabric 26.2.x - 1.0.5
 
 ## 🌙 Cozy Nights
