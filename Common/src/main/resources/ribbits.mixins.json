@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "accessor.BaseSpawnerAccessor",
-    "accessor.DoorBlockAccessor"
+    "accessor.DoorBlockAccessor",
+    "yungsapi.BeardifierMixin",
+    "yungsapi.accessor.SinglePoolElementAccessor"
   ],
   "client": [
     "client.accessor.ClientLevelAccessor",

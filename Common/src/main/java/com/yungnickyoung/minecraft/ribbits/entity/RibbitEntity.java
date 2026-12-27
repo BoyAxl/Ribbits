@@ -3374,15 +3374,6 @@ public class RibbitEntity extends AgeableMob implements
         }
 
         @Override
-        protected boolean hasValidPathType(@NotNull PathType pathType) {
-            if (pathType == PathType.WATER || pathType == PathType.WATER_BORDER) {
-                return true;
-            }
-
-            return super.hasValidPathType(pathType);
-        }
-
-        @Override
         public boolean isStableDestination(@NotNull BlockPos pos) {
             return this.level.getFluidState(pos).is(FluidTags.WATER) || super.isStableDestination(pos);
         }

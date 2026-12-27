@@ -1,17 +1,17 @@
 package com.yungnickyoung.minecraft.ribbits.module;
 
-import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.block.*;
 import com.yungnickyoung.minecraft.ribbits.mixin.mixins.accessor.DoorBlockAccessor;
 import com.yungnickyoung.minecraft.ribbits.platform.PlatformHelper;
 import com.yungnickyoung.minecraft.ribbits.util.RegisterHelper;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterBlock;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.HugeMushroomBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -19,157 +19,145 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-@AutoRegister(RibbitsCommon.MOD_ID)
+import java.util.function.Supplier;
+
 public class BlockModule {
-    @AutoRegister("brown_toadstool")
-    public static final AutoRegisterBlock BROWN_TOADSTOOL = AutoRegisterBlock.of(() -> new HugeMushroomBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.DIRT)
-                            .strength(0.2f)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .ignitedByLava()
-                            .sound(SoundType.WOOD)
-                            .setId(RegisterHelper.blockKey("brown_toadstool"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> BROWN_TOADSTOOL = RegisterHelper.blockWithItem("brown_toadstool", () -> new HugeMushroomBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.DIRT)
+                           .strength(0.2f)
+                           .instrument(NoteBlockInstrument.BASS)
+                           .ignitedByLava()
+                           .sound(SoundType.WOOD)
+                           .setId(RegisterHelper.blockKey("brown_toadstool"))
+        ));
 
-    @AutoRegister("red_toadstool")
-    public static final AutoRegisterBlock RED_TOADSTOOL = AutoRegisterBlock.of(() -> new HugeMushroomBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.COLOR_RED)
-                            .strength(0.2f)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .ignitedByLava()
-                            .sound(SoundType.WOOD)
-                            .setId(RegisterHelper.blockKey("red_toadstool"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> RED_TOADSTOOL = RegisterHelper.blockWithItem("red_toadstool", () -> new HugeMushroomBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.COLOR_RED)
+                           .strength(0.2f)
+                           .instrument(NoteBlockInstrument.BASS)
+                           .ignitedByLava()
+                           .sound(SoundType.WOOD)
+                           .setId(RegisterHelper.blockKey("red_toadstool"))
+        ));
 
-    @AutoRegister("toadstool_stem")
-    public static final AutoRegisterBlock TOADSTOOL_STEM = AutoRegisterBlock.of(() -> new HugeMushroomBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.WOOL)
-                            .strength(0.2f)
-                            .instrument(NoteBlockInstrument.BASS)
-                            .ignitedByLava()
-                            .sound(SoundType.WOOD)
-                            .setId(RegisterHelper.blockKey("toadstool_stem"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> TOADSTOOL_STEM = RegisterHelper.blockWithItem("toadstool_stem", () -> new HugeMushroomBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.WOOL)
+                           .strength(0.2f)
+                           .instrument(NoteBlockInstrument.BASS)
+                           .ignitedByLava()
+                           .sound(SoundType.WOOD)
+                           .setId(RegisterHelper.blockKey("toadstool_stem"))
+        ));
 
-    @AutoRegister("swamp_lantern")
-    public static final AutoRegisterBlock SWAMP_LANTERN = AutoRegisterBlock.of(() -> new SwampLanternBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.METAL)
-                            .requiresCorrectToolForDrops()
-                            .strength(2.0f)
-                            .sound(SoundType.LANTERN)
-                            .lightLevel(_ignored -> 15)
-                            .noOcclusion()
-                            .pushReaction(PushReaction.DESTROY)
-                            .setId(RegisterHelper.blockKey("swamp_lantern"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> SWAMP_LANTERN = RegisterHelper.blockWithItem("swamp_lantern", () -> new SwampLanternBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.METAL)
+                           .requiresCorrectToolForDrops()
+                           .strength(2.0f)
+                           .sound(SoundType.LANTERN)
+                           .lightLevel(_ignored -> 15)
+                           .noOcclusion()
+                           .pushReaction(PushReaction.DESTROY)
+                           .setId(RegisterHelper.blockKey("swamp_lantern"))
+        ));
 
-    @AutoRegister("giant_lilypad")
-    public static final AutoRegisterBlock GIANT_LILYPAD = AutoRegisterBlock.of(() -> new GiantLilyPadBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.PLANT)
-                            .instabreak()
-                            .sound(SoundType.LILY_PAD)
-                            .noOcclusion()
-                            .pushReaction(PushReaction.DESTROY)
-                            .setId(RegisterHelper.blockKey("giant_lilypad"))
-    ));
+    public static final Supplier<Block> GIANT_LILYPAD = RegisterHelper.block("giant_lilypad", () -> new GiantLilyPadBlock(
+                BlockBehaviour.Properties
+                        .of()
+                        .mapColor(MapColor.PLANT)
+                        .instabreak()
+                        .sound(SoundType.LILY_PAD)
+                        .noOcclusion()
+                        .pushReaction(PushReaction.DESTROY)
+                        .setId(RegisterHelper.blockKey("giant_lilypad"))
+        ));
 
-    @AutoRegister("swamp_daisy")
-    public static final AutoRegisterBlock SWAMP_DAISY = AutoRegisterBlock.of(() -> new SwampDaisyBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.PLANT)
-                            .instabreak()
-                            .noCollision()
-                            .noOcclusion()
-                            .sound(SoundType.BIG_DRIPLEAF)
-                            .ignitedByLava()
-                            .setId(RegisterHelper.blockKey("swamp_daisy"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> SWAMP_DAISY = RegisterHelper.blockWithItem("swamp_daisy", () -> new SwampDaisyBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.PLANT)
+                           .instabreak()
+                           .noCollision()
+                           .noOcclusion()
+                           .sound(SoundType.BIG_DRIPLEAF)
+                           .ignitedByLava()
+                           .setId(RegisterHelper.blockKey("swamp_daisy"))
+        ));
 
-    @AutoRegister("toadstool")
-    public static final AutoRegisterBlock TOADSTOOL = AutoRegisterBlock.of(() -> new ToadstoolBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.PLANT)
-                            .instabreak()
-                            .noCollision()
-                            .sound(SoundType.SMALL_DRIPLEAF)
-                            .ignitedByLava()
-                            .setId(RegisterHelper.blockKey("toadstool"))
-            ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> TOADSTOOL = RegisterHelper.blockWithItem("toadstool", () -> new ToadstoolBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.PLANT)
+                           .instabreak()
+                           .noCollision()
+                           .sound(SoundType.SMALL_DRIPLEAF)
+                           .ignitedByLava()
+                           .setId(RegisterHelper.blockKey("toadstool"))
+        ));
 
-    @AutoRegister("mossy_oak_planks")
-    public static final AutoRegisterBlock MOSSY_OAK_PLANKS = AutoRegisterBlock.of(() -> new Block(
+    public static final Supplier<Block> MOSSY_OAK_PLANKS = RegisterHelper.blockWithItem("mossy_oak_planks", () -> new Block(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(Blocks.OAK_PLANKS.defaultMapColor())
+                           .instrument(NoteBlockInstrument.BASS)
+                           .strength(2.0f, 3.0f)
+                           .sound(SoundType.WOOD)
+                           .ignitedByLava()
+                           .setId(RegisterHelper.blockKey("mossy_oak_planks"))
+        ));
+
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_SLAB = RegisterHelper.blockWithItem("mossy_oak_planks_slab", () -> new SlabBlock(mossyOakVariant("mossy_oak_planks_slab")));
+
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_STAIRS = RegisterHelper.blockWithItem("mossy_oak_planks_stairs", () -> new StairBlock(MOSSY_OAK_PLANKS.get().defaultBlockState(), mossyOakVariant("mossy_oak_planks_stairs")));
+
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE = RegisterHelper.blockWithItem("mossy_oak_planks_fence", () -> new FenceBlock(mossyOakVariant("mossy_oak_planks_fence")));
+
+    public static final Supplier<Block> MOSSY_OAK_PLANKS_FENCE_GATE = RegisterHelper.blockWithItem("mossy_oak_planks_fence_gate", () -> new FenceGateBlock(WoodType.OAK, mossyOakVariant("mossy_oak_planks_fence_gate")));
+
+    public static final Supplier<Block> MOSSY_OAK_DOOR = RegisterHelper.blockWithItem("mossy_oak_door", () -> DoorBlockAccessor.createDoorBlock(
+                    BlockSetType.OAK,
                     BlockBehaviour.Properties
                             .of()
                             .mapColor(Blocks.OAK_PLANKS.defaultMapColor())
                             .instrument(NoteBlockInstrument.BASS)
-                            .strength(2.0f, 3.0f)
+                            .strength(3.0f)
+                            .noOcclusion()
+                            .ignitedByLava()
+                            .pushReaction(PushReaction.DESTROY)
                             .sound(SoundType.WOOD)
-                            .ignitedByLava()
-                            .setId(RegisterHelper.blockKey("mossy_oak_planks"))
-            ))
-            .withItem(Item.Properties::new)
-            .withSlab()
-            .withStairs()
-            .withFence()
-            .withFenceGate(WoodType.OAK);
+                            .setId(RegisterHelper.blockKey("mossy_oak_door"))
+        ));
 
-    @AutoRegister("mossy_oak_door")
-    public static final AutoRegisterBlock MOSSY_OAK_DOOR = AutoRegisterBlock.of(() ->
-                    DoorBlockAccessor.createDoorBlock(
-                            BlockSetType.OAK,
-                            BlockBehaviour.Properties
-                                    .of()
-                                    .mapColor(Blocks.OAK_PLANKS.defaultMapColor())
-                                    .instrument(NoteBlockInstrument.BASS)
-                                    .strength(3.0f)
-                                    .noOcclusion()
-                                    .ignitedByLava()
-                                    .pushReaction(PushReaction.DESTROY)
-                                    .sound(SoundType.WOOD)
-                                    .setId(RegisterHelper.blockKey("mossy_oak_door"))
-                    ))
-            .withItem(Item.Properties::new);
+    public static final Supplier<Block> UMBRELLA_LEAF = RegisterHelper.blockWithItem("umbrella_leaf", () -> new UmbrellaLeafBlock(
+                   BlockBehaviour.Properties
+                           .of()
+                           .mapColor(MapColor.PLANT)
+                           .instabreak()
+                           .noCollision()
+                           .ignitedByLava()
+                           .sound(SoundType.SMALL_DRIPLEAF)
+                           .setId(RegisterHelper.blockKey("umbrella_leaf"))
+        ));
 
-    @AutoRegister("umbrella_leaf")
-    public static final AutoRegisterBlock UMBRELLA_LEAF = AutoRegisterBlock.of(() -> new UmbrellaLeafBlock(
-                    BlockBehaviour.Properties
-                            .of()
-                            .mapColor(MapColor.PLANT)
-                            .instabreak()
-                            .noCollision()
-                            .ignitedByLava()
-                            .sound(SoundType.SMALL_DRIPLEAF)
-                            .setId(RegisterHelper.blockKey("umbrella_leaf"))
-            ))
-            .withItem(Item.Properties::new);
-
-    @AutoRegister("_ignored")
-    private static void initBlocks() {
+    public static void init() {
         PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.get(), 5, 20);
-        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.getSlab(), 5, 20);
-        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.getStairs(), 5, 20);
-        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.getFence(), 5, 20);
-        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS.getFenceGate(), 5, 20);
+        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS_SLAB.get(), 5, 20);
+        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS_STAIRS.get(), 5, 20);
+        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS_FENCE.get(), 5, 20);
+        PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_PLANKS_FENCE_GATE.get(), 5, 20);
         PlatformHelper.setBlockAsFlammable(BlockModule.MOSSY_OAK_DOOR.get(), 5, 20);
         PlatformHelper.setBlockAsFlammable(BlockModule.UMBRELLA_LEAF.get(), 60, 100);
         PlatformHelper.setBlockAsFlammable(BlockModule.SWAMP_DAISY.get(), 60, 100);
+    }
+
+    private static BlockBehaviour.Properties mossyOakVariant(String name) {
+        return BlockBehaviour.Properties.ofLegacyCopy(MOSSY_OAK_PLANKS.get()).setId(RegisterHelper.blockKey(name));
     }
 }

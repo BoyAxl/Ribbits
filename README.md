@@ -4,7 +4,7 @@ Tiny swamp friends, cozy frog villages, soft decorations, little bands, trading,
 
 **Ribbits** adds adorable frog-inspired creatures that live in swamp villages. They wander around mushroomy homes, play music together, trade with players, care for crops, fish by the water, and make swamps feel warmer, livelier, and a little more magical.
 
-> 🌿 This fork contains an **unofficial Fabric 26.1.x port**. The original mod, concept, art, design, and creative work belong to the original authors credited below.
+> 🌿 This fork contains an **unofficial Fabric 26.2.x port**. The original mod, concept, art, design, and creative work belong to the original authors credited below.
 
 ## 🌼 Decorations
 
@@ -57,7 +57,7 @@ The heart of the mod is its villages. These tiny communities generate naturally 
 - 🐸 Ribbits with different professions
 - 🌿 Custom vegetation and modded blocks
 
-In this Fabric 26.1.x port, the required YUNG-style generation logic is kept locally so Ribbit villages can continue to work without depending on an external YUNG's API release that does not yet exist for this Minecraft version.
+In this Fabric 26.2.x port, the required YUNG-style generation logic is kept locally so Ribbit villages can continue to work without depending on an external YUNG's API release that does not yet exist for this Minecraft version.
 
 ## 🧺 Config & Extras
 
@@ -68,7 +68,7 @@ In this Fabric 26.1.x port, the required YUNG-style generation logic is kept loc
 
 ## 🤖 Use of AI
 
-This unofficial Fabric 26.1.x port used AI assistance during development.
+This unofficial Fabric 26.2.x port used AI assistance during development.
 
 AI was used to help:
 
@@ -97,7 +97,7 @@ Additional credits:
 - 🧵 **Cloth Config**, for configuration support.
 - 🧰 **Fabric API** and the Fabric community.
 
-This Fabric 26.1.x fork is an unofficial port intended to keep Ribbits playable on newer Minecraft versions while preserving the spirit and behavior of the original mod.
+This Fabric 26.2.x fork is an unofficial port intended to keep Ribbits playable on newer Minecraft versions while preserving the spirit and behavior of the original mod.
 
 ## 📜 License
 

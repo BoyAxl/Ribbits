@@ -3,7 +3,7 @@ package com.yungnickyoung.minecraft.ribbits.client.supporters;
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.network.ClientNetworkHandler;
 import com.yungnickyoung.minecraft.ribbits.platform.PlatformHelper;
-import com.yungnickyoung.minecraft.yungsapi.io.JSON;
+import com.yungnickyoung.minecraft.ribbits.util.JSON;
 
 import java.io.File;
 import java.io.FileWriter;

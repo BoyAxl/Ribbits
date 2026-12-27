@@ -1,7 +1,6 @@
 package com.yungnickyoung.minecraft.ribbits.world.processor;
 
 import com.mojang.serialization.MapCodec;
-import com.yungnickyoung.minecraft.ribbits.module.StructureProcessorTypeModule;
 import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -11,15 +10,13 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import org.jetbrains.annotations.NotNull;
 
 
 /**
  * Fills brewing stands with ingredients and potions.
  */
-public class BrewingStandProcessor extends StructureProcessor {
+public class BrewingStandProcessor implements StructureProcessor {
     public static final BrewingStandProcessor INSTANCE = new BrewingStandProcessor();
     public static final MapCodec<BrewingStandProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
@@ -27,7 +24,7 @@ public class BrewingStandProcessor extends StructureProcessor {
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader levelReader,
                                                              BlockPos jigsawPiecePos,
                                                              BlockPos jigsawPieceBottomCenterPos,
-                                                             StructureTemplate.StructureBlockInfo blockInfoLocal,
+                                                             BlockPos templateRelativePos,
                                                              StructureTemplate.StructureBlockInfo blockInfoGlobal,
                                                              StructurePlaceSettings structurePlacementData) {
         if (blockInfoGlobal.state().getBlock() == Blocks.BREWING_STAND) {
@@ -52,11 +49,7 @@ public class BrewingStandProcessor extends StructureProcessor {
 
 
     @Override
-    protected @NotNull StructureProcessorType<?> getType() {
-        return StructureProcessorTypeModule.BREWING_STAND_PROCESSOR;
-    }
-
-    public static MapCodec<BrewingStandProcessor> codec() {
+    public MapCodec<BrewingStandProcessor> codec() {
         return CODEC;
     }
 

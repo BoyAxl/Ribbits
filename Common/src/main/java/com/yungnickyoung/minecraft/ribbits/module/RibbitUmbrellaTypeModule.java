@@ -2,7 +2,6 @@ package com.yungnickyoung.minecraft.ribbits.module;
 
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.data.RibbitUmbrellaType;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
 import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
@@ -53,10 +52,9 @@ public class RibbitUmbrellaTypeModule {
     }
 
     /**
-     * The AutoRegister system will call this method after mod initialization is complete.
+     * Called during mod initialization.
      * The method itself is a NO-OP, but calling it will trigger the static initialization above.
      */
-    @AutoRegister("_ignored")
     public static void initRibbitsUmbrellaTypes() {
         RibbitsCommon.LOGGER.info("Registering Ribbit umbrella types...");
     }

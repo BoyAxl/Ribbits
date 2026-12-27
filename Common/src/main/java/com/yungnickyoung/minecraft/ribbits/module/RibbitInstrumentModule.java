@@ -2,14 +2,12 @@ package com.yungnickyoung.minecraft.ribbits.module;
 
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.data.RibbitInstrument;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-@AutoRegister(RibbitsCommon.MOD_ID)
 public class RibbitInstrumentModule {
     /**
      * Map of all Ribbit instrument Identifiers to their RibbitInstrument objects.
@@ -78,10 +76,9 @@ public class RibbitInstrumentModule {
     }
 
     /**
-     * The AutoRegister system will call this method after mod initialization is complete.
+     * Called during mod initialization.
      * The method itself is a NO-OP, but calling it will trigger the static initialization above.
      */
-    @AutoRegister("_ignored")
     public static void initRibbitsInstruments() {
         RibbitsCommon.LOGGER.info("Registering Ribbit instruments...");
     }

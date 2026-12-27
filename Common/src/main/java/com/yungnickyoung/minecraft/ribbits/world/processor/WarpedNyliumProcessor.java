@@ -1,7 +1,6 @@
 package com.yungnickyoung.minecraft.ribbits.world.processor;
 
 import com.mojang.serialization.MapCodec;
-import com.yungnickyoung.minecraft.ribbits.module.StructureProcessorTypeModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
@@ -10,7 +9,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.material.Fluids;
 
@@ -18,7 +16,7 @@ import net.minecraft.world.level.material.Fluids;
  * Replaces warped nylium with grass block if no water present.
  * If water is present, then it remains as water.
  */
-public class WarpedNyliumProcessor extends StructureProcessor {
+public class WarpedNyliumProcessor implements StructureProcessor {
     public static final WarpedNyliumProcessor INSTANCE = new WarpedNyliumProcessor();
     public static final MapCodec<WarpedNyliumProcessor> CODEC = MapCodec.unit(() -> INSTANCE);
 
@@ -26,7 +24,7 @@ public class WarpedNyliumProcessor extends StructureProcessor {
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader levelReader,
                                                              BlockPos jigsawPiecePos,
                                                              BlockPos jigsawPieceBottomCenterPos,
-                                                             StructureTemplate.StructureBlockInfo blockInfoLocal,
+                                                             BlockPos templateRelativePos,
                                                              StructureTemplate.StructureBlockInfo blockInfoGlobal,
                                                              StructurePlaceSettings structurePlacementData) {
         if (blockInfoGlobal.state().is(Blocks.WARPED_NYLIUM)) {
@@ -52,11 +50,7 @@ public class WarpedNyliumProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return StructureProcessorTypeModule.WARPED_NYLIUM_PROCESSOR;
-    }
-
-    public static MapCodec<WarpedNyliumProcessor> codec() {
+    public MapCodec<WarpedNyliumProcessor> codec() {
         return CODEC;
     }
 }

@@ -1,27 +1,28 @@
 package com.yungnickyoung.minecraft.ribbits.module;
 
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
-import com.yungnickyoung.minecraft.ribbits.world.processor.*;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.ribbits.world.processor.BlockReplaceProcessor;
+import com.yungnickyoung.minecraft.ribbits.world.processor.BrewingStandProcessor;
+import com.yungnickyoung.minecraft.ribbits.world.processor.LapisBlockProcessor;
+import com.yungnickyoung.minecraft.ribbits.world.processor.PillarProcessor;
+import com.yungnickyoung.minecraft.ribbits.world.processor.PodzolProcessor;
+import com.yungnickyoung.minecraft.ribbits.world.processor.WarpedNyliumProcessor;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 
-@AutoRegister(RibbitsCommon.MOD_ID)
 public class StructureProcessorTypeModule {
-    @AutoRegister("pillar_processor")
-    public static StructureProcessorType<PillarProcessor> PILLAR_PROCESSOR = () -> PillarProcessor.CODEC;
+    public static void init() {
+        register("pillar_processor", PillarProcessor.CODEC);
+        register("podzol_processor", PodzolProcessor.CODEC);
+        register("warped_nylium_processor", WarpedNyliumProcessor.CODEC);
+        register("block_replace_processor", BlockReplaceProcessor.CODEC);
+        register("lapis_block_processor", LapisBlockProcessor.CODEC);
+        register("brewing_stand_processor", BrewingStandProcessor.CODEC);
+    }
 
-    @AutoRegister("podzol_processor")
-    public static StructureProcessorType<PodzolProcessor> PODZOL_PROCESSOR = () -> PodzolProcessor.CODEC;
-
-    @AutoRegister("warped_nylium_processor")
-    public static StructureProcessorType<WarpedNyliumProcessor> WARPED_NYLIUM_PROCESSOR = () -> WarpedNyliumProcessor.CODEC;
-
-    @AutoRegister("block_replace_processor")
-    public static StructureProcessorType<BlockReplaceProcessor> BLOCK_REPLACE_PROCESSOR = () -> BlockReplaceProcessor.CODEC;
-
-    @AutoRegister("lapis_block_processor")
-    public static StructureProcessorType<LapisBlockProcessor> LAPIS_BLOCK_PROCESSOR = () -> LapisBlockProcessor.CODEC;
-
-    @AutoRegister("brewing_stand_processor")
-    public static StructureProcessorType<BrewingStandProcessor> BREWING_STAND_PROCESSOR = () -> BrewingStandProcessor.CODEC;
+    private static void register(String name, MapCodec<? extends StructureProcessor> codec) {
+        Registry.register(BuiltInRegistries.STRUCTURE_PROCESSOR, RibbitsCommon.id(name), codec);
+    }
 }

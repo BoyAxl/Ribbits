@@ -59,8 +59,6 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${mc_version}"
 
-    implementation "maven.modrinth:yungs-api:${yungsapi_version_fabric}"
-
     implementation "maven.modrinth:geckolib:${geckolib_version_fabric}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}+${mc_version}"
@@ -167,7 +165,6 @@ task publishCurseForgeFabric(type: net.darkhax.curseforgegradle.TaskPublishCurse
     mainFile.addRequirement('fabric-api')
     mainFile.addRequirement('cloth-config')
     mainFile.addRequirement('geckolib')
-    mainFile.addRequirement('yungs-api-fabric')
     mainFile.addModLoader('fabric')
     mainFile.displayName = "${mod_full_name} [Fabric] ${releaseVersion} for ${mc_version}"
     compatibleVersions.each { mcVersion ->

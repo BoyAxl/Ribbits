@@ -41,7 +41,6 @@
     "minecraft": "${mc_version_range_fabric}",
     "cloth-config2": ">=${clothconfig_version_fabric}",
     "java": ">=${java_version}",
-    "geckolib": ">=${geckolib_version_fabric}",
-    "yungsapi": "*"
+    "geckolib": ">=${geckolib_version_fabric}"
   }
 }

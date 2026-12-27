@@ -3,7 +3,7 @@ package com.yungnickyoung.minecraft.ribbits.client.supporters;
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.config.RibbitsConfig;
 import com.yungnickyoung.minecraft.ribbits.platform.PlatformHelper;
-import com.yungnickyoung.minecraft.yungsapi.io.JSON;
+import com.yungnickyoung.minecraft.ribbits.util.JSON;
 import me.shedaniel.autoconfig.AutoConfig;
 
 import java.io.*;

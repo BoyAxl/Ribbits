@@ -1,18 +1,19 @@
 package com.yungnickyoung.minecraft.ribbits.module;
 
-import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterCreativeTab;
+import com.yungnickyoung.minecraft.ribbits.platform.PlatformHelper;
+import com.yungnickyoung.minecraft.ribbits.util.RegisterHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
-@AutoRegister(RibbitsCommon.MOD_ID)
+import java.util.function.Supplier;
+
 public class CreativeTabModule {
-    @AutoRegister("general")
-    public static AutoRegisterCreativeTab TAB = AutoRegisterCreativeTab.builder()
+    public static final Supplier<CreativeModeTab> TAB = RegisterHelper.register(BuiltInRegistries.CREATIVE_MODE_TAB, "general", () -> PlatformHelper.creativeTabBuilder()
             .title(Component.translatable("itemGroup.ribbits.general"))
-            .iconItem(() -> new ItemStack(BlockModule.RED_TOADSTOOL.get()))
-            .entries((parameters, output) -> {
+            .icon(() -> new ItemStack(BlockModule.RED_TOADSTOOL.get()))
+            .displayItems((parameters, output) -> {
                 output.accept(BlockModule.RED_TOADSTOOL.get());
                 output.accept(BlockModule.BROWN_TOADSTOOL.get());
                 output.accept(BlockModule.TOADSTOOL_STEM.get());
@@ -22,10 +23,10 @@ public class CreativeTabModule {
                 output.accept(BlockModule.TOADSTOOL.get());
                 output.accept(BlockModule.UMBRELLA_LEAF.get());
                 output.accept(BlockModule.MOSSY_OAK_PLANKS.get());
-                output.accept(BlockModule.MOSSY_OAK_PLANKS.getStairs());
-                output.accept(BlockModule.MOSSY_OAK_PLANKS.getSlab());
-                output.accept(BlockModule.MOSSY_OAK_PLANKS.getFence());
-                output.accept(BlockModule.MOSSY_OAK_PLANKS.getFenceGate());
+                output.accept(BlockModule.MOSSY_OAK_PLANKS_STAIRS.get());
+                output.accept(BlockModule.MOSSY_OAK_PLANKS_SLAB.get());
+                output.accept(BlockModule.MOSSY_OAK_PLANKS_FENCE.get());
+                output.accept(BlockModule.MOSSY_OAK_PLANKS_FENCE_GATE.get());
                 output.accept(BlockModule.MOSSY_OAK_DOOR.get());
                 output.accept(ItemModule.MARACA.get());
                 output.accept(ItemModule.RIBBIT_NITWIT_SPAWN_EGG.get());
@@ -34,5 +35,8 @@ public class CreativeTabModule {
                 output.accept(ItemModule.RIBBIT_MERCHANT_SPAWN_EGG.get());
                 output.accept(ItemModule.RIBBIT_SORCERER_SPAWN_EGG.get());
             })
-            .build();
+            .build());
+
+    public static void init() {
+    }
 }

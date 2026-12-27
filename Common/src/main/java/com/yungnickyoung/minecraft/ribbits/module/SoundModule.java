@@ -1,40 +1,37 @@
 package com.yungnickyoung.minecraft.ribbits.module;
 
-import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterSoundEvent;
+import com.yungnickyoung.minecraft.ribbits.util.RegisterHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.sounds.SoundEvent;
 
-@AutoRegister(RibbitsCommon.MOD_ID)
+import java.util.function.Supplier;
+
 public class SoundModule {
 
-    @AutoRegister("entity.ribbit.ambient")
-    public static final AutoRegisterSoundEvent ENTITY_RIBBIT_AMBIENT = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> ENTITY_RIBBIT_AMBIENT = register("entity.ribbit.ambient");
 
-    @AutoRegister("entity.ribbit.death")
-    public static final AutoRegisterSoundEvent ENTITY_RIBBIT_DEATH = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> ENTITY_RIBBIT_DEATH = register("entity.ribbit.death");
 
-    @AutoRegister("entity.ribbit.hurt")
-    public static final AutoRegisterSoundEvent ENTITY_RIBBIT_HURT = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> ENTITY_RIBBIT_HURT = register("entity.ribbit.hurt");
 
-    @AutoRegister("entity.ribbit.step")
-    public static final AutoRegisterSoundEvent ENTITY_RIBBIT_STEP = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> ENTITY_RIBBIT_STEP = register("entity.ribbit.step");
 
-    @AutoRegister("entity.ribbit.magic")
-    public static final AutoRegisterSoundEvent ENTITY_RIBBIT_MAGIC = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> ENTITY_RIBBIT_MAGIC = register("entity.ribbit.magic");
 
-    @AutoRegister("music.ribbit.bass")
-    public static final AutoRegisterSoundEvent MUSIC_RIBBIT_BASS = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> MUSIC_RIBBIT_BASS = register("music.ribbit.bass");
 
-    @AutoRegister("music.ribbit.bongo")
-    public static final AutoRegisterSoundEvent MUSIC_RIBBIT_BONGO = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> MUSIC_RIBBIT_BONGO = register("music.ribbit.bongo");
 
-    @AutoRegister("music.ribbit.flute")
-    public static final AutoRegisterSoundEvent MUSIC_RIBBIT_FLUTE = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> MUSIC_RIBBIT_FLUTE = register("music.ribbit.flute");
 
-    @AutoRegister("music.ribbit.guitar")
-    public static final AutoRegisterSoundEvent MUSIC_RIBBIT_GUITAR = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> MUSIC_RIBBIT_GUITAR = register("music.ribbit.guitar");
 
-    @AutoRegister("music.ribbit.maraca")
-    public static final AutoRegisterSoundEvent MUSIC_MARACA = AutoRegisterSoundEvent.create();
+    public static final Supplier<SoundEvent> MUSIC_MARACA = register("music.ribbit.maraca");
 
+    private static Supplier<SoundEvent> register(String name) {
+        return RegisterHelper.register(BuiltInRegistries.SOUND_EVENT, name, () -> SoundEvent.createVariableRangeEvent(RegisterHelper.id(name)));
+    }
+
+    public static void init() {
+    }
 }
