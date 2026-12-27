@@ -9,6 +9,7 @@ import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.eleme
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.Vec3i;
@@ -17,6 +18,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -50,8 +52,9 @@ public class JigsawManager {
             Optional<Integer> maxY,
             Optional<Integer> minY,
             DimensionPadding dimensionPadding,
-            LiquidSettings liquidSettings
-
+            LiquidSettings liquidSettings,
+            Optional<LayoutRules> layoutRules,
+            HolderSet<Biome> biomes
     ) {
         // Extract data from context
         RegistryAccess registryAccess = generationContext.registryAccess();
@@ -94,8 +97,6 @@ public class JigsawManager {
         AABB aABB = new AABB(
                 bbCenterX - maxDistanceFromCenter, adjustedPieceCenterY - maxDistanceFromCenter, bbCenterZ - maxDistanceFromCenter,
                 bbCenterX + maxDistanceFromCenter + 1, adjustedPieceCenterY + maxDistanceFromCenter + 1, bbCenterZ + maxDistanceFromCenter + 1);
-        BoxOctree maxStructureBounds = new BoxOctree(aABB); // The maximum boundary of the entire structure
-        maxStructureBounds.addBox(AABB.of(pieceBoundingBox)); // Add start piece to our structure's bounds
 
         return Optional.of(new Structure.GenerationStub(
                 new BlockPos(bbCenterX, adjustedPieceCenterY, bbCenterZ),
@@ -104,26 +105,59 @@ public class JigsawManager {
                         return;
                     }
 
-                    // Create assembler + initial entry
-                    JigsawStructureAssembler assembler = new JigsawStructureAssembler(new JigsawStructureAssembler.Settings()
-                            .poolRegistry(registry)
-                            .maxDepth(maxDepth)
-                            .chunkGenerator(chunkGenerator)
-                            .structureTemplateManager(structureManager)
-                            .randomState(generationContext.randomState())
-                            .biomeSource(generationContext.biomeSource())
-                            .rand(worldgenRandom)
-                            .maxY(maxY)
-                            .minY(minY)
-                            .useExpansionHack(useExpansionHack)
-                            .levelHeightAccessor(levelHeightAccessor)
-                            .dimensionPadding(dimensionPadding)
-                            .liquidSettings(liquidSettings));
+                    SiteSampler siteSampler = new SiteSampler(generationContext, biomes);
+                    int maxAttempts = layoutRules.map(LayoutRules::maxAttempts).orElse(1);
+                    JigsawStructureAssembler best = null;
 
-                    // Add the start piece to the assembler & assemble the structure
-                    assembler.assembleStructure(startPiece, maxStructureBounds);
-                    assembler.addAllPiecesToStructureBuilder(structurePiecesBuilder);
+                    for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+                        // Assembling adds junctions and boxes, so each attempt needs its own start piece and bounds
+                        PoolElementStructurePiece attemptStartPiece = copyPiece(startPiece, structureManager, liquidSettings);
+                        BoxOctree maxStructureBounds = new BoxOctree(aABB); // The maximum boundary of the entire structure
+                        maxStructureBounds.addBox(AABB.of(attemptStartPiece.getBoundingBox())); // Add start piece to our structure's bounds
+
+                        // Create assembler + initial entry
+                        JigsawStructureAssembler assembler = new JigsawStructureAssembler(new JigsawStructureAssembler.Settings()
+                                .poolRegistry(registry)
+                                .maxDepth(maxDepth)
+                                .structureTemplateManager(structureManager)
+                                .randomState(generationContext.randomState())
+                                .biomeSource(generationContext.biomeSource())
+                                .rand(worldgenRandom)
+                                .maxY(maxY)
+                                .minY(minY)
+                                .useExpansionHack(useExpansionHack)
+                                .levelHeightAccessor(levelHeightAccessor)
+                                .dimensionPadding(dimensionPadding)
+                                .liquidSettings(liquidSettings)
+                                .siteSampler(siteSampler)
+                                .layoutRules(layoutRules)
+                                .prioritizeRequiredHouses(attempt > 1));
+
+                        // Add the start piece to the assembler & assemble the structure
+                        assembler.assembleStructure(attemptStartPiece, maxStructureBounds);
+                        if (best == null || assembler.isBetterLayoutThan(best)) {
+                            best = assembler;
+                        }
+                        if (best.isAcceptableLayout()) {
+                            break;
+                        }
+                    }
+
+                    // Final post-assemble modifications
+                    best.applyModifications();
+                    best.addAllPiecesToStructureBuilder(structurePiecesBuilder);
                 }));
+    }
+
+    private static PoolElementStructurePiece copyPiece(PoolElementStructurePiece piece, StructureTemplateManager structureTemplateManager, LiquidSettings liquidSettings) {
+        return new PoolElementStructurePiece(
+                structureTemplateManager,
+                piece.getElement(),
+                piece.getPosition(),
+                piece.getGroundLevelDelta(),
+                piece.getRotation(),
+                piece.getBoundingBox().moved(0, 0, 0),
+                liquidSettings);
     }
 
     /**

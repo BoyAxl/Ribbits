@@ -16,5 +16,19 @@
     "top": "carve",
     "bottom": "bury"
   },
+  "layout_rules": {
+    "house_pool": "ribbits:houses",
+    "path_pools": [
+      "ribbits:paths",
+      "ribbits:paths_fallback"
+    ],
+    "max_height_difference": 12,
+    "min_houses": 12,
+    "required_houses": [
+      "merchant_house",
+      "fishing_house"
+    ],
+    "max_attempts": 8
+  },
   "spawn_overrides": {}
 }

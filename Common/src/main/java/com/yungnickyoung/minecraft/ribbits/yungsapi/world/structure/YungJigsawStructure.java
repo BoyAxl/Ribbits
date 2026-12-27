@@ -5,6 +5,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.JigsawManager;
+import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.LayoutRules;
 import com.yungnickyoung.minecraft.ribbits.module.StructureModule;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.terrainadaptation.adaptations.EnhancedTerrainAdaptation;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.terrainadaptation.adaptations.EnhancedTerrainAdaptationType;
@@ -51,7 +52,8 @@ public class YungJigsawStructure extends Structure {
                             Codec.INT.optionalFieldOf("min_y").forGetter(structure -> structure.minY),
                             EnhancedTerrainAdaptationType.ADAPTATION_CODEC.optionalFieldOf("enhanced_terrain_adaptation", EnhancedTerrainAdaptation.NONE).forGetter(structure -> structure.enhancedTerrainAdaptation),
                             DimensionPadding.CODEC.optionalFieldOf("dimension_padding", DimensionPadding.ZERO).forGetter(structure -> structure.dimensionPadding),
-                            LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(structure -> structure.liquidSettings))
+                            LiquidSettings.CODEC.optionalFieldOf("liquid_settings", LiquidSettings.APPLY_WATERLOGGING).forGetter(structure -> structure.liquidSettings),
+                            LayoutRules.CODEC.optionalFieldOf("layout_rules").forGetter(structure -> structure.layoutRules))
                     .apply(builder, YungJigsawStructure::new))
             .validate(YungJigsawStructure::validateRange);
 
@@ -146,6 +148,11 @@ public class YungJigsawStructure extends Structure {
      */
     private final LiquidSettings liquidSettings;
 
+    /**
+     * Optional rules to keep the structure on suitable ground.
+     */
+    private final Optional<LayoutRules> layoutRules;
+
     public YungJigsawStructure(
             StructureSettings structureSettings,
             Holder<StructureTemplatePool> startPool,
@@ -161,7 +168,8 @@ public class YungJigsawStructure extends Structure {
             Optional<Integer> minY,
             EnhancedTerrainAdaptation enhancedTerrainAdaptation,
             DimensionPadding dimensionPadding,
-            LiquidSettings liquidSettings
+            LiquidSettings liquidSettings,
+            Optional<LayoutRules> layoutRules
     ) {
         super(structureSettings);
         this.startPool = startPool;
@@ -178,6 +186,7 @@ public class YungJigsawStructure extends Structure {
         this.enhancedTerrainAdaptation = enhancedTerrainAdaptation;
         this.dimensionPadding = dimensionPadding;
         this.liquidSettings = liquidSettings;
+        this.layoutRules = layoutRules;
     }
 
     private static DataResult<YungJigsawStructure> validateRange(YungJigsawStructure structure) {
@@ -225,7 +234,9 @@ public class YungJigsawStructure extends Structure {
                 this.maxY,
                 this.minY,
                 this.dimensionPadding,
-                this.liquidSettings
+                this.liquidSettings,
+                this.layoutRules,
+                this.biomes()
         );
     }
 

@@ -6,7 +6,9 @@ import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.util.BoxOctree;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.context.StructureContext;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.JigsawManager;
+import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.LayoutRules;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.PieceEntry;
+import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.SiteSampler;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.element.YungJigsawPoolElement;
 import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.element.YungJigsawSinglePoolElement;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -23,8 +25,6 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
@@ -72,8 +72,22 @@ public class JigsawStructureAssembler {
      */
     private final Map<String, Integer> maxPieceCounts = new HashMap<>();
 
+    /**
+     * Elements that must follow the site limits of the {@link LayoutRules}, and which of those count as houses.
+     */
+    private final Set<StructurePoolElement> limitedElements;
+    private final Set<StructurePoolElement> houseElements;
+
+    /**
+     * Score of the assembled layout. Counted before modifications, which replace the pieces' elements.
+     */
+    private int houseCount;
+    private int requiredHouseCount;
+
     public JigsawStructureAssembler(Settings settings) {
         this.settings = settings;
+        this.limitedElements = settings.layoutRules.map(LayoutRules::limitedElements).orElse(Set.of());
+        this.houseElements = settings.layoutRules.map(LayoutRules::houseElements).orElse(Set.of());
     }
 
     /**
@@ -103,8 +117,30 @@ public class JigsawStructureAssembler {
             this.addChildrenForPiece(entry);
         }
 
-        // Final post-assemble modifications
-        this.applyModifications();
+        this.houseCount = (int) this.pieces.stream()
+                .filter(entry -> this.houseElements.contains(entry.getPiece().getElement()))
+                .count();
+        this.requiredHouseCount = this.settings.layoutRules
+                .map(rules -> (int) rules.requiredHouses().stream().filter(name -> this.pieceCounts.getOrDefault(name, 0) > 0).count())
+                .orElse(0);
+    }
+
+    /**
+     * Whether this layout has everything the {@link LayoutRules} ask for, so there is no need to try another one.
+     */
+    public boolean isAcceptableLayout() {
+        return this.settings.layoutRules
+                .map(rules -> this.houseCount >= rules.minHouses() && this.requiredHouseCount == rules.requiredHouses().size())
+                .orElse(true);
+    }
+
+    /**
+     * Compares two layouts for the same site. Required houses come first, then the number of houses.
+     */
+    public boolean isBetterLayoutThan(JigsawStructureAssembler other) {
+        return this.requiredHouseCount != other.requiredHouseCount
+                ? this.requiredHouseCount > other.requiredHouseCount
+                : this.houseCount > other.houseCount;
     }
 
     /**
@@ -284,7 +320,7 @@ public class JigsawStructureAssembler {
             // First, check for any priority pieces
             for (Pair<StructurePoolElement, Integer> candidatePiecePair : candidatePoolElements) {
                 StructurePoolElement candidatePiece = candidatePiecePair.getFirst();
-                if (candidatePiece instanceof YungJigsawPoolElement yungElement && yungElement.isPriorityPiece()) {
+                if (candidatePiece instanceof YungJigsawPoolElement yungElement && this.isPriorityPiece(yungElement)) {
                     chosenPoolElementPair = candidatePiecePair;
                     break;
                 }
@@ -386,6 +422,12 @@ public class JigsawStructureAssembler {
                     // Get the rotated bounding box for the piece, offset by the relative position difference
                     BoundingBox rotatedCandidateBoundingBox = chosenPoolElement.getBoundingBox(this.settings.structureTemplateManager, candidateJigsawBlockRelativePos, rotation);
 
+                    // Checked before the piece's height is known, because computing heights is slow
+                    boolean hasSiteLimits = this.limitedElements.contains(chosenPoolElement);
+                    if (hasSiteLimits && !this.isInValidBiome(rotatedCandidateBoundingBox)) {
+                        continue;
+                    }
+
                     // Determine if candidate is rigid
                     StructureTemplatePool.Projection candidateProjection = chosenPoolElement.getProjection();
                     boolean isCandidateRigid = candidateProjection == StructureTemplatePool.Projection.RIGID;
@@ -402,7 +444,7 @@ public class JigsawStructureAssembler {
                         adjustedCandidatePieceMinY = context.pieceMinY + candidateJigsawYOffsetNeeded;
                     } else {
                         if (surfaceHeight == -1) {
-                            surfaceHeight = this.settings.chunkGenerator.getFirstFreeHeight(context.jigsawBlockPos.getX(), context.jigsawBlockPos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, this.settings.levelHeightAccessor, this.settings.randomState);
+                            surfaceHeight = this.settings.siteSampler.getSurfaceHeight(context.jigsawBlockPos.getX(), context.jigsawBlockPos.getZ());
                         }
 
                         adjustedCandidatePieceMinY = surfaceHeight - candidateJigsawBlockRelativeY;
@@ -447,6 +489,10 @@ public class JigsawStructureAssembler {
                         }
                     }
 
+                    if (hasSiteLimits && !this.isNearStartHeight(adjustedCandidateBoundingBox)) {
+                        continue;
+                    }
+
                     // Determine ground level delta for this new piece
                     int newPieceGroundLevelDelta = piece.getGroundLevelDelta();
                     int groundLevelDelta;
@@ -464,7 +510,7 @@ public class JigsawStructureAssembler {
                         candidateJigsawBlockY = adjustedCandidatePieceMinY + candidateJigsawBlockRelativeY;
                     } else {
                         if (surfaceHeight == -1) {
-                            surfaceHeight = this.settings.chunkGenerator.getFirstFreeHeight(context.jigsawBlockPos.getX(), context.jigsawBlockPos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, this.settings.levelHeightAccessor, this.settings.randomState);
+                            surfaceHeight = this.settings.siteSampler.getSurfaceHeight(context.jigsawBlockPos.getX(), context.jigsawBlockPos.getZ());
                         }
 
                         candidateJigsawBlockY = surfaceHeight + candidateJigsawYOffsetNeeded / 2;
@@ -557,11 +603,32 @@ public class JigsawStructureAssembler {
         return Optional.empty();
     }
 
+    private boolean isPriorityPiece(YungJigsawPoolElement element) {
+        return element.isPriorityPiece() || this.settings.prioritizeRequiredHouses
+                && element.name.isPresent()
+                && this.settings.layoutRules.map(rules -> rules.requiredHouses().contains(element.name.get())).orElse(false);
+    }
+
+    /**
+     * Checks the biome at the center of a piece, at the start piece's height.
+     */
+    private boolean isInValidBiome(BoundingBox boundingBox) {
+        return this.settings.siteSampler.isValidBiome(boundingBox.getCenter().atY(this.getStartMinY()));
+    }
+
+    private boolean isNearStartHeight(BoundingBox boundingBox) {
+        return Math.abs(boundingBox.minY() - this.getStartMinY()) <= this.settings.layoutRules.orElseThrow().maxHeightDifference();
+    }
+
+    private int getStartMinY() {
+        return this.pieces.getFirst().getPiece().getBoundingBox().minY();
+    }
+
     /**
      * Applies post-assembly modifications to any Yung elements with modifiers attached.
      * Modifiers can be optionally specified in JSON as part of a Yung pool element.
      */
-    private void applyModifications() {
+    public void applyModifications() {
         for (PieceEntry pieceEntry : this.pieces) {
             if (pieceEntry.getPiece().getElement() instanceof YungJigsawSinglePoolElement yungElement) {
                 if (yungElement.hasModifiers()) {
@@ -599,11 +666,6 @@ public class JigsawStructureAssembler {
          * The maximum piece depth allowed for this structure
          **/
         private int maxDepth;
-
-        /**
-         * The level's ChunkGenerator to be used.
-         **/
-        private ChunkGenerator chunkGenerator;
 
         /**
          * The level's StructureTemplateManager to be used.
@@ -649,6 +711,18 @@ public class JigsawStructureAssembler {
 
         private BiomeSource biomeSource;
 
+        /**
+         * Surface heights and biomes of the site, shared by all the layouts tried on it.
+         */
+        private SiteSampler siteSampler;
+
+        private Optional<LayoutRules> layoutRules = Optional.empty();
+
+        /**
+         * Whether the houses required by the layout rules are treated as priority pieces.
+         */
+        private boolean prioritizeRequiredHouses;
+
         public Settings() {
         }
 
@@ -659,11 +733,6 @@ public class JigsawStructureAssembler {
 
         public Settings maxDepth(int maxDepth) {
             this.maxDepth = maxDepth;
-            return this;
-        }
-
-        public Settings chunkGenerator(ChunkGenerator chunkGenerator) {
-            this.chunkGenerator = chunkGenerator;
             return this;
         }
 
@@ -714,6 +783,21 @@ public class JigsawStructureAssembler {
 
         public Settings biomeSource(BiomeSource biomeSource) {
             this.biomeSource = biomeSource;
+            return this;
+        }
+
+        public Settings siteSampler(SiteSampler siteSampler) {
+            this.siteSampler = siteSampler;
+            return this;
+        }
+
+        public Settings layoutRules(Optional<LayoutRules> layoutRules) {
+            this.layoutRules = layoutRules;
+            return this;
+        }
+
+        public Settings prioritizeRequiredHouses(boolean prioritizeRequiredHouses) {
+            this.prioritizeRequiredHouses = prioritizeRequiredHouses;
             return this;
         }
 
