@@ -1,3 +1,12 @@
+# Ribbits Fabric 26.4.x - 1.0.7
+
+## 🚀 Minecraft 26.4
+
+- ⬆️ Ported Ribbits to **Fabric for Minecraft 26.4 and 26.4.1**.
+- 🥚 Dispensers now click and puff smoke when they place a Ribbit from a spawn egg, like with vanilla eggs.
+- 🏡 Ribbit villages keep the same layouts as in 26.3.
+- 💾 Worlds with Ribbit villages from 26.3 still load.
+
 # Ribbits Fabric 26.3.x - 1.0.6
 
 ## 🚀 Minecraft 26.3

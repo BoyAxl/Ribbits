@@ -16,7 +16,8 @@ import net.minecraft.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.Pools;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -232,7 +233,7 @@ public class JigsawStructureAssembler {
         if (pieceEntry.getDeadendPool().isPresent() && !generatedAtLeastOneChildPiece && pieceJigsawBlocks.size() > 1) {
             // Get deadend pool from id
             Identifier deadendPoolId = pieceEntry.getDeadendPool().get();
-            Optional<StructureTemplatePool> deadendPool = this.settings.poolRegistry.getOptional(deadendPoolId);
+            Optional<StructureTemplatePool> deadendPool = this.settings.poolRegistry.get(ResourceKey.create(Registries.TEMPLATE_POOL, deadendPoolId)).map(Holder::value);
             if (deadendPool.isEmpty()) {
                 RibbitsCommon.LOGGER.error("Unable to find deadend pool {} for element {}", deadendPoolId, piece.getElement());
                 return;
@@ -671,7 +672,7 @@ public class JigsawStructureAssembler {
         /**
          * StructureTemplatePool registry
          **/
-        private Registry<StructureTemplatePool> poolRegistry;
+        private HolderGetter<StructureTemplatePool> poolRegistry;
 
         /**
          * The maximum piece depth allowed for this structure
@@ -737,7 +738,7 @@ public class JigsawStructureAssembler {
         public Settings() {
         }
 
-        public Settings poolRegistry(Registry<StructureTemplatePool> poolRegistry) {
+        public Settings poolRegistry(HolderGetter<StructureTemplatePool> poolRegistry) {
             this.poolRegistry = poolRegistry;
             return this;
         }

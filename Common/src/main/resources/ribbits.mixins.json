@@ -13,7 +13,6 @@
   "client": [
     "client.accessor.ClientLevelAccessor",
     "client.accessor.SoundBufferAccessor",
-    "client.maraca.ConditionalItemModelPropertiesMixin",
     "client.maraca.FirstPersonHandsAndItemsRendererMixin",
     "client.music.ChannelMixin",
     "client.music.SoundEngineMixin",

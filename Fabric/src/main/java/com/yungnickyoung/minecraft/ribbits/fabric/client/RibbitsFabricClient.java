@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class RibbitsFabricClient implements ClientModInitializer {
@@ -20,7 +21,7 @@ public class RibbitsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         RibbitsCommonClient.init();
         NetworkModuleFabric.registerClient();
-        EntityRenderers.register(EntityTypeModule.RIBBIT.get(), RibbitRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, EntityTypeModule.RIBBIT.get(), RibbitRenderer::new);
         ModelLayerRegistry.registerModelLayer(SupporterHatModel.LAYER_LOCATION, SupporterHatModel::getTexturedModelData);
         ParticleProviderRegistry.getInstance().register(ParticleTypeModule.SPELL.get(), RibbitSpellParticle.Factory::new);
         ClientEntityEvents.ENTITY_LOAD.register((entity, world) -> ClientNetworkHandler.onEntityLoad(entity));

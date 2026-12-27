@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.HugeMushroomBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -30,7 +30,7 @@ public class BlockModule {
                            .strength(0.2f)
                            .instrument(NoteBlockInstrument.BASS)
                            .ignitedByLava()
-                           .sound(SoundType.WOOD)
+                           .sound(BlockSoundSets.WOOD)
                            .setId(RegisterHelper.blockKey("brown_toadstool"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
@@ -41,7 +41,7 @@ public class BlockModule {
                            .strength(0.2f)
                            .instrument(NoteBlockInstrument.BASS)
                            .ignitedByLava()
-                           .sound(SoundType.WOOD)
+                           .sound(BlockSoundSets.WOOD)
                            .setId(RegisterHelper.blockKey("red_toadstool"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
@@ -52,7 +52,7 @@ public class BlockModule {
                            .strength(0.2f)
                            .instrument(NoteBlockInstrument.BASS)
                            .ignitedByLava()
-                           .sound(SoundType.WOOD)
+                           .sound(BlockSoundSets.WOOD)
                            .setId(RegisterHelper.blockKey("toadstool_stem"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH));
 
@@ -62,7 +62,7 @@ public class BlockModule {
                            .mapColor(MapColor.METAL)
                            .requiresCorrectToolForDrops()
                            .strength(2.0f)
-                           .sound(SoundType.LANTERN)
+                           .sound(BlockSoundSets.LANTERN)
                            .lightLevel(_ignored -> 15)
                            .noOcclusion()
                            .pushReaction(PushReaction.POPPED)
@@ -74,7 +74,7 @@ public class BlockModule {
                         .of()
                         .mapColor(MapColor.PLANT)
                         .instabreak()
-                        .sound(SoundType.LILY_PAD)
+                        .sound(BlockSoundSets.LILY_PAD)
                         .noOcclusion()
                         .pushReaction(PushReaction.POPPED)
                         .setId(RegisterHelper.blockKey("giant_lilypad"))
@@ -87,7 +87,7 @@ public class BlockModule {
                            .instabreak()
                            .noCollision()
                            .noOcclusion()
-                           .sound(SoundType.BIG_DRIPLEAF)
+                           .sound(BlockSoundSets.BIG_DRIPLEAF)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("swamp_daisy"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
@@ -98,7 +98,7 @@ public class BlockModule {
                            .mapColor(MapColor.PLANT)
                            .instabreak()
                            .noCollision()
-                           .sound(SoundType.SMALL_DRIPLEAF)
+                           .sound(BlockSoundSets.SMALL_DRIPLEAF)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("toadstool"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
@@ -109,7 +109,7 @@ public class BlockModule {
                            .mapColor(Blocks.OAK_PLANKS.defaultMapColor())
                            .instrument(NoteBlockInstrument.BASS)
                            .strength(2.0f, 3.0f)
-                           .sound(SoundType.WOOD)
+                           .sound(BlockSoundSets.WOOD)
                            .ignitedByLava()
                            .setId(RegisterHelper.blockKey("mossy_oak_planks"))
         ), properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
@@ -127,7 +127,7 @@ public class BlockModule {
             properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
 
     public static final Supplier<Block> MOSSY_OAK_DOOR = RegisterHelper.blockWithItem("mossy_oak_door", () -> DoorBlockAccessor.createDoorBlock(
-                    BlockSetType.OAK,
+                    BlockSetType.DEFAULT_WOOD,
                     BlockBehaviour.Properties
                             .of()
                             .mapColor(Blocks.OAK_PLANKS.defaultMapColor())
@@ -136,7 +136,7 @@ public class BlockModule {
                             .noOcclusion()
                             .ignitedByLava()
                             .pushReaction(PushReaction.POPPED)
-                            .sound(SoundType.WOOD)
+                            .sound(BlockSoundSets.WOOD)
                             .setId(RegisterHelper.blockKey("mossy_oak_door"))
         ), properties -> properties.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
 
@@ -147,7 +147,7 @@ public class BlockModule {
                            .instabreak()
                            .noCollision()
                            .ignitedByLava()
-                           .sound(SoundType.SMALL_DRIPLEAF)
+                           .sound(BlockSoundSets.SMALL_DRIPLEAF)
                            .setId(RegisterHelper.blockKey("umbrella_leaf"))
         ), properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_MEDIUM));
 

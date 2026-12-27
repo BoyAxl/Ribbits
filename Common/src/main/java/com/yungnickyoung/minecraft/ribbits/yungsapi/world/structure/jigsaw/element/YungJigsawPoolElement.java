@@ -79,7 +79,7 @@ public abstract class YungJigsawPoolElement extends StructurePoolElement {
             StructureCondition condition,
             Optional<EnhancedTerrainAdaptation> enhancedTerrainAdaptation
     ) {
-        super(projection);
+        super(projection, Optional.empty());
         this.name = name;
         this.maxCount = maxCount;
         this.minRequiredDepth = minRequiredDepth;

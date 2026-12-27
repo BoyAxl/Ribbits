@@ -9,9 +9,8 @@ import com.yungnickyoung.minecraft.ribbits.yungsapi.world.structure.jigsaw.eleme
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -57,8 +56,7 @@ public class JigsawManager {
             HolderSet<Biome> biomes
     ) {
         // Extract data from context
-        RegistryAccess registryAccess = generationContext.registryAccess();
-        Registry<StructureTemplatePool> registry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
+        HolderGetter<StructureTemplatePool> registry = generationContext.registryAccess().lookupOrThrow(Registries.TEMPLATE_POOL);
         ChunkGenerator chunkGenerator = generationContext.chunkGenerator();
         StructureTemplateManager structureManager = generationContext.structureTemplateManager();
         LevelHeightAccessor levelHeightAccessor = generationContext.heightAccessor();

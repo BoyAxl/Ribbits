@@ -1,19 +1,25 @@
 package com.yungnickyoung.minecraft.ribbits.module;
 
 import com.yungnickyoung.minecraft.ribbits.item.MaracaItem;
-import com.yungnickyoung.minecraft.ribbits.item.RibbitSpawnEggDispenseItemBehavior;
+import com.yungnickyoung.minecraft.ribbits.item.RibbitSpawnEggDispenseBehavior;
 import com.yungnickyoung.minecraft.ribbits.item.RibbitSpawnEggItem;
 import com.yungnickyoung.minecraft.ribbits.util.RegisterHelper;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
-import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.item.PlaceOnFluidBlockItem;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class ItemModule {
-    public static final Supplier<Item> GIANT_LILYPAD = RegisterHelper.item("giant_lilypad", () -> new PlaceOnWaterBlockItem(
+    private static final ResourceKey<List<DispenseBehavior>> RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR =
+            ResourceKey.create(Registries.DISPENSE_BEHAVIOR, RegisterHelper.id("ribbit_spawn_egg"));
+
+    public static final Supplier<Item> GIANT_LILYPAD = RegisterHelper.item("giant_lilypad", () -> new PlaceOnFluidBlockItem(
             BlockModule.GIANT_LILYPAD.get(),
             new Item.Properties().setId(RegisterHelper.itemKey("giant_lilypad")).useBlockDescriptionPrefix()
                     .compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)
@@ -21,31 +27,31 @@ public class ItemModule {
 
     public static final Supplier<Item> RIBBIT_NITWIT_SPAWN_EGG = RegisterHelper.item("ribbit_nitwit_spawn_egg",
             () -> new RibbitSpawnEggItem(RibbitProfessionModule.NITWIT,
-                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_nitwit_spawn_egg"))
+                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_nitwit_spawn_egg")).dispensed(RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR)
             )
     );
 
     public static final Supplier<Item> RIBBIT_FISHERMAN_SPAWN_EGG = RegisterHelper.item("ribbit_fisherman_spawn_egg",
             () -> new RibbitSpawnEggItem(RibbitProfessionModule.FISHERMAN,
-                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_fisherman_spawn_egg"))
+                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_fisherman_spawn_egg")).dispensed(RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR)
             )
     );
 
     public static final Supplier<Item> RIBBIT_GARDENER_SPAWN_EGG = RegisterHelper.item("ribbit_gardener_spawn_egg",
             () -> new RibbitSpawnEggItem(RibbitProfessionModule.GARDENER,
-                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_gardener_spawn_egg"))
+                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_gardener_spawn_egg")).dispensed(RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR)
             )
     );
 
     public static final Supplier<Item> RIBBIT_MERCHANT_SPAWN_EGG = RegisterHelper.item("ribbit_merchant_spawn_egg",
             () -> new RibbitSpawnEggItem(RibbitProfessionModule.MERCHANT,
-                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_merchant_spawn_egg"))
+                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_merchant_spawn_egg")).dispensed(RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR)
             )
     );
 
     public static final Supplier<Item> RIBBIT_SORCERER_SPAWN_EGG = RegisterHelper.item("ribbit_sorcerer_spawn_egg",
             () -> new RibbitSpawnEggItem(RibbitProfessionModule.SORCERER,
-                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_sorcerer_spawn_egg"))
+                    new Item.Properties().setId(RegisterHelper.itemKey("ribbit_sorcerer_spawn_egg")).dispensed(RIBBIT_SPAWN_EGG_DISPENSE_BEHAVIOR)
             )
     );
 
@@ -54,12 +60,6 @@ public class ItemModule {
     ));
 
     public static void init() {
-        DispenseItemBehavior ribbitSpawnEggDispenseItemBehavior = new RibbitSpawnEggDispenseItemBehavior();
-
-        DispenserBlock.registerBehavior(RIBBIT_NITWIT_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);
-        DispenserBlock.registerBehavior(RIBBIT_FISHERMAN_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);
-        DispenserBlock.registerBehavior(RIBBIT_GARDENER_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);
-        DispenserBlock.registerBehavior(RIBBIT_MERCHANT_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);
-        DispenserBlock.registerBehavior(RIBBIT_SORCERER_SPAWN_EGG::get, ribbitSpawnEggDispenseItemBehavior);
+        RegisterHelper.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, "spawn_ribbit", () -> RibbitSpawnEggDispenseBehavior.MAP_CODEC);
     }
 }

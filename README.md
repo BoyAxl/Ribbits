@@ -4,14 +4,14 @@ Tiny swamp friends, cozy frog villages, soft decorations, little bands, trading,
 
 **Ribbits** adds adorable frog-inspired creatures that live in swamp villages. They wander around mushroomy homes, play music together, trade with players, care for crops, fish by the water, and make swamps feel warmer, livelier, and a little more magical.
 
-> 🌿 This fork contains an **unofficial Fabric 26.3.x port**. The original mod, concept, art, design, and creative work belong to the original authors credited below.
+> 🌿 This fork contains an **unofficial Fabric 26.4.x port**. The original mod, concept, art, design, and creative work belong to the original authors credited below.
 
 ## 📦 Requirements
 
-- 🧱 **Minecraft 26.3** with **Fabric Loader 0.20.1** or newer, and **Java 25**
-- 🧰 **Fabric API 0.170.0** or newer
-- 🦎 **GeckoLib 5.5.7** or newer
-- 🧵 **Cloth Config 26.3.172** or newer
+- 🧱 **Minecraft 26.4 or 26.4.1** with **Fabric Loader 0.20.1** or newer, and **Java 25**
+- 🧰 **Fabric API 0.169.4** or newer (**0.170.0** on 26.4.1)
+- 🦎 **GeckoLib 5.6** or newer, using the file for your Minecraft version
+- 🧵 **Cloth Config 26.4.173** or newer
 - ⚙️ **Mod Menu** (optional), to open the config screen in game
 
 YUNG's API is **not** required for this version.
@@ -71,7 +71,7 @@ The heart of the mod is its villages. These tiny communities generate naturally 
 
 Houses and paths stay inside the swamp and near the height of the village center, trees keep clear of them, and every village tries to include a Merchant and a Fisherman.
 
-YUNG's API has no release for Minecraft 26.3 yet, so this port includes the part of it that Ribbit villages need.
+YUNG's API has no release for Minecraft 26.4 yet, so this port includes the part of it that Ribbit villages need.
 
 ## 🧺 Config & Extras
 
@@ -84,7 +84,7 @@ YUNG's API has no release for Minecraft 26.3 yet, so this port includes the part
 
 ## 🤖 Use of AI
 
-This unofficial Fabric 26.3.x port used AI assistance during development.
+This unofficial Fabric 26.4.x port used AI assistance during development.
 
 AI was used to help:
 
@@ -119,7 +119,7 @@ Additional credits:
 - 🧵 **Cloth Config**, for configuration support.
 - 🧰 **Fabric API** and the Fabric community.
 
-This Fabric 26.3.x fork is an unofficial port intended to keep Ribbits playable on newer Minecraft versions while preserving the spirit and behavior of the original mod.
+This Fabric 26.4.x fork is an unofficial port intended to keep Ribbits playable on newer Minecraft versions while preserving the spirit and behavior of the original mod.
 
 ## 📜 License
 

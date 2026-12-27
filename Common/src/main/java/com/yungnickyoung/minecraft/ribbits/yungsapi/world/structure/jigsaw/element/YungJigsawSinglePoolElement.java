@@ -184,7 +184,7 @@ public class YungJigsawSinglePoolElement extends YungJigsawPoolElement {
     }
 
     public StructureTemplate getTemplate(StructureTemplateManager structureTemplateManager) {
-        return this.template.map(structureTemplateManager::getOrCreate, Function.identity());
+        return this.template.map(structureTemplateManager::getOrEmpty, Function.identity());
     }
 
     public StructurePoolElementType<?> getType() {

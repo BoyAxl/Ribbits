@@ -34,7 +34,7 @@ public class WarpedNyliumProcessor implements StructureProcessor {
 
             BlockState currState = levelReader.getBlockState(blockInfoGlobal.pos());
 
-            if (currState.getFluidState().is(Fluids.WATER)) {
+            if (currState.getFluidState().isSourceOfType(Fluids.WATER)) {
                 blockInfoGlobal = new StructureTemplate.StructureBlockInfo(blockInfoGlobal.pos(), Blocks.WATER.defaultBlockState(), null);
                 if (levelReader instanceof WorldGenRegion worldGenRegion) {
                     worldGenRegion.scheduleTick(blockInfoGlobal.pos(), Fluids.WATER, 0);

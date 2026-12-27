@@ -1,41 +1,45 @@
 package com.yungnickyoung.minecraft.ribbits.item;
 
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.ribbits.RibbitsCommon;
 import com.yungnickyoung.minecraft.ribbits.entity.RibbitEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.gameevent.GameEvent;
-import org.jetbrains.annotations.NotNull;
 
-public class RibbitSpawnEggDispenseItemBehavior implements DispenseItemBehavior {
+public class RibbitSpawnEggDispenseBehavior implements DispenseBehavior {
+    public static final MapCodec<RibbitSpawnEggDispenseBehavior> MAP_CODEC = MapCodec.unit(new RibbitSpawnEggDispenseBehavior());
 
     @Override
-    public @NotNull ItemStack dispense(BlockSource source, ItemStack stack) {
+    public DispenseResult execute(BlockSource source, ItemStack stack) {
+        if (!(stack.getItem() instanceof RibbitSpawnEggItem item)) return DispenseResult.failure();
+
         Direction dir = source.state().getValue(DispenserBlock.FACING);
-        RibbitSpawnEggItem item = (RibbitSpawnEggItem) stack.getItem();
-        EntityType<?> type = item.getRibbitType();
 
         RibbitEntity ribbit;
         try {
-            ribbit = (RibbitEntity) type.spawn(source.level(), stack, null,
+            ribbit = (RibbitEntity) item.getRibbitType().spawn(source.level(), stack, null,
                     source.pos().relative(dir), EntitySpawnReason.DISPENSER,
                     dir != Direction.UP, false);
         } catch (Exception e) {
             RibbitsCommon.LOGGER.error("Error dispensing Ribbit spawn egg at {}", source.pos(), e);
-            return ItemStack.EMPTY;
+            return DispenseResult.failure();
         }
 
-        if (ribbit != null) {
-            item.applyRibbitData(ribbit);
-        }
+        if (ribbit == null) return DispenseResult.failure();
 
+        item.applyRibbitData(ribbit);
         stack.shrink(1);
         source.level().gameEvent(null, GameEvent.ENTITY_PLACE, source.pos());
-        return stack;
+        return DispenseResult.success(stack);
+    }
+
+    @Override
+    public MapCodec<RibbitSpawnEggDispenseBehavior> codec() {
+        return MAP_CODEC;
     }
 }

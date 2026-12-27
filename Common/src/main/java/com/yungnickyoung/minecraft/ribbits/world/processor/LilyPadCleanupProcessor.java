@@ -49,7 +49,7 @@ public class LilyPadCleanupProcessor implements StructureProcessor {
     }
 
     private static boolean supportsLilyPad(BlockState state) {
-        return state.getFluidState().is(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD);
+        return state.getFluidState().isSourceOfType(FluidTags.SUPPORTS_LILY_PAD) || state.is(BlockTags.SUPPORTS_LILY_PAD);
     }
 
     @Override

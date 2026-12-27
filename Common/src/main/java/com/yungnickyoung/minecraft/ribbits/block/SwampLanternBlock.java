@@ -52,7 +52,7 @@ public class SwampLanternBlock extends Block implements SimpleWaterloggedBlock {
             if (direction.getAxis() == Direction.Axis.Y) {
                 BlockState blockState = this.defaultBlockState().setValue(HANGING, direction == Direction.UP);
                 if (blockState.canSurvive(placeContext.getLevel(), placeContext.getClickedPos())) {
-                    return blockState.setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
+                    return blockState.setValue(WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
                 }
             }
         }
@@ -89,7 +89,7 @@ public class SwampLanternBlock extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public FluidState getFluidState(BlockState blockState) {
-        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+        return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
     }
 
     @Override
