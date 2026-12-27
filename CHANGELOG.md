@@ -17,6 +17,7 @@ These village changes only apply to newly generated chunks.
 
 ## 🧺 Fixes
 
+- 🪷 Lily pads no longer stay on land when a village path or house replaces the water below them (new chunks), and giant lily pads no longer flicker on solid ground.
 - 📖 Mossy oak stairs, slabs, fences, fence gates, and doors now unlock in the recipe book when you get mossy oak planks.
 - 🌐 Fixed the Simplified Chinese translation, which did not load.
 - 🧱 Block names in the inventory now use the selected language instead of always English.

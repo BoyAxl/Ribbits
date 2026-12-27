@@ -251,6 +251,9 @@
           }
         ]
       }
+    },
+    {
+      "processor_type": "ribbits:lily_pad_cleanup_processor"
     }
   ]
 }
