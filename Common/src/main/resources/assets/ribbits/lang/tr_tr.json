@@ -35,7 +35,20 @@
   "subtitles.music.ribbit.guitar": "Ribbit gitar çaldı",
   "subtitles.music.ribbit.maraca": "Oyuncu marakas çaldı",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "Ribbits",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "Tüm Yıl Boyunca Pride Bayraklarını Göster",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "Açılırsa Pride Ribbitleri Haziran yerine tüm yıl var olur"
+  "text.autoconfig.ribbits-1_21_10.title": "Ribbits",
+  "text.autoconfig.ribbits-1_21_10.option.general": "Genel",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "Tüm Yıl Boyunca Pride Bayraklarını Göster",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "Açılırsa Pride Ribbitleri Haziran yerine tüm yıl var olur",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "Çin'de Pride Bayraklarını Kapat",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "Açılırsa oyun Çin'de görünüyorsa Pride Ribbitleri devre dışı kalır.",
+  "text.autoconfig.ribbits-1_21_10.option.network": "Ağ",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "Destekçi verilerini denetlemek için isteğe bağlı vekil sunucu.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "Vekil Sunucu Adresi",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "Ribbits destekçi verilerini denetlerken kullanılan isteğe bağlı vekil sunucu adresi.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "Vekil Sunucu Portu",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "Ribbits destekçi verilerini denetlerken kullanılan isteğe bağlı vekil sunucu portu.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "Vekil Sunucu Kullanıcı Adı",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "Ribbits destekçi verilerini denetlerken kullanılan isteğe bağlı vekil sunucu kullanıcı adı.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "Vekil Sunucu Parolası",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "Ribbits destekçi verilerini denetlerken kullanılan isteğe bağlı vekil sunucu parolası."
 }

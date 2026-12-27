@@ -36,9 +36,22 @@
   "subtitles.music.ribbit.guitar": "Ribbit toca violão",
   "subtitles.music.ribbit.maraca": "Jogador toca maraca",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "Ribbits",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "Mostrar Bandeiras do Orgulho o Ano Todo",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "Se ativado, os Ribbits do Orgulho existirão o ano todo em vez de apenas em junho",
+  "text.autoconfig.ribbits-1_21_10.title": "Ribbits",
+  "text.autoconfig.ribbits-1_21_10.option.general": "Geral",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "Mostrar Bandeiras do Orgulho o Ano Todo",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "Se ativado, os Ribbits do Orgulho existirão o ano todo em vez de apenas em junho",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "Desativar Bandeiras do Orgulho na China",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "Se ativado, os Ribbits do Orgulho são desativados quando o jogo parece estar na China.",
+  "text.autoconfig.ribbits-1_21_10.option.network": "Rede",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "Proxy opcional para consultar os dados de apoiadores.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "Servidor proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "Servidor proxy opcional usado quando o Ribbits consulta os dados de apoiadores.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "Porta do proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "Porta opcional do proxy usado quando o Ribbits consulta os dados de apoiadores.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "Usuário do proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "Usuário opcional do proxy usado quando o Ribbits consulta os dados de apoiadores.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "Senha do proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "Senha opcional do proxy usado quando o Ribbits consulta os dados de apoiadores.",
 
   "ribbits.options.supporter_hat_button": "Chapéu de Apoiador Ribbits"
 }

@@ -35,7 +35,20 @@
   "subtitles.music.ribbit.guitar": "Żabiątko gra na gitarze",
   "subtitles.music.ribbit.maraca": "Gracz potrząsa marakasem",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "Żabiątka",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "Pokazuj tęczowe flagi przez cały rok",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "Jeśli ta opcja jest włączona, żabiątka z tęczowymi flagami będą dostępne przez cały rok, a nie tylko w czerwcu"
+  "text.autoconfig.ribbits-1_21_10.title": "Żabiątka",
+  "text.autoconfig.ribbits-1_21_10.option.general": "Ogólne",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "Pokazuj tęczowe flagi przez cały rok",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "Jeśli ta opcja jest włączona, żabiątka z tęczowymi flagami będą dostępne przez cały rok, a nie tylko w czerwcu",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "Wyłącz tęczowe flagi w Chinach",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "Jeśli ta opcja jest włączona, żabiątka z tęczowymi flagami są wyłączone, gdy gra wydaje się działać w Chinach.",
+  "text.autoconfig.ribbits-1_21_10.option.network": "Sieć",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "Opcjonalny serwer proxy do sprawdzania danych wspierających.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "Adres proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "Opcjonalny adres serwera proxy używany podczas sprawdzania danych wspierających.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "Port proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "Opcjonalny port serwera proxy używany podczas sprawdzania danych wspierających.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "Nazwa użytkownika proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "Opcjonalna nazwa użytkownika serwera proxy używana podczas sprawdzania danych wspierających.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "Hasło proxy",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "Opcjonalne hasło serwera proxy używane podczas sprawdzania danych wspierających."
 }

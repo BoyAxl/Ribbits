@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "ribbits:mossy_oak_planks_fence_gate"
+    ]
+  },
+  "criteria": {
+    "has_mossy_oak_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ribbits:mossy_oak_planks"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "ribbits:mossy_oak_planks_fence_gate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_mossy_oak_planks",
+      "has_the_recipe"
+    ]
+  ]
+}

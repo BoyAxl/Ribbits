@@ -36,9 +36,22 @@
   "subtitles.music.ribbit.guitar": "리빗이 기타를 연주한다",
   "subtitles.music.ribbit.maraca": "플레이어가 마라카를 흔든다",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "Ribbits",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "1년 내내 프라이드 깃발 표시",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "활성화 시, 프라이드 리빗이 6월뿐 아니라 1년 내내 등장합니다.",
+  "text.autoconfig.ribbits-1_21_10.title": "Ribbits",
+  "text.autoconfig.ribbits-1_21_10.option.general": "일반",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "1년 내내 프라이드 깃발 표시",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "활성화 시, 프라이드 리빗이 6월뿐 아니라 1년 내내 등장합니다.",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "중국에서 프라이드 깃발 비활성화",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "활성화 시, 중국에서 플레이하는 것으로 보이면 프라이드 리빗이 비활성화됩니다.",
+  "text.autoconfig.ribbits-1_21_10.option.network": "네트워크",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "후원자 데이터 확인에 사용하는 프록시입니다(선택 사항).",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "프록시 호스트",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "후원자 데이터를 확인할 때 사용하는 프록시 호스트입니다(선택 사항).",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "프록시 포트",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "후원자 데이터를 확인할 때 사용하는 프록시 포트입니다(선택 사항).",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "프록시 사용자 이름",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "후원자 데이터를 확인할 때 사용하는 프록시 사용자 이름입니다(선택 사항).",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "프록시 비밀번호",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "후원자 데이터를 확인할 때 사용하는 프록시 비밀번호입니다(선택 사항).",
 
   "ribbits.options.supporter_hat_button": "리빗 후원자 모자"
 }

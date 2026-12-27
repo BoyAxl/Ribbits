@@ -35,9 +35,22 @@
   "subtitles.music.ribbit.guitar": "リビットはギターを弾く",
   "subtitles.music.ribbit.maraca": "プレーヤーはマラカスを演奏する",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "リビット",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "一年中プライドフラッグを掲げる",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "有効にすると、プライドリビットは6月だけでなく一年中存在するようになります。",
+  "text.autoconfig.ribbits-1_21_10.title": "リビット",
+  "text.autoconfig.ribbits-1_21_10.option.general": "一般",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "一年中プライドフラッグを掲げる",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "有効にすると、プライドリビットは6月だけでなく一年中存在するようになります。",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "中国でプライドフラッグを無効にする",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "有効にすると、中国からプレイしていると判断された場合、プライドリビットが無効になります。",
+  "text.autoconfig.ribbits-1_21_10.option.network": "ネットワーク",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "サポーター情報の確認に使用する任意のプロキシです。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "プロキシのホスト",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "サポーター情報の確認時に使用する任意のプロキシのホストです。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "プロキシのポート",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "サポーター情報の確認時に使用する任意のプロキシのポートです。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "プロキシのユーザー名",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "サポーター情報の確認時に使用する任意のプロキシのユーザー名です。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "プロキシのパスワード",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "サポーター情報の確認時に使用する任意のプロキシのパスワードです。",
 
   "ribbits.options.supporter_hat_button": "リビッツサポーターハット"
 }

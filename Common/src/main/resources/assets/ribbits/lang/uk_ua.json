@@ -35,7 +35,20 @@
   "subtitles.music.ribbit.guitar": "Жабенятко грає на гітарі",
   "subtitles.music.ribbit.maraca": "Гравець грає на маракасах",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "Жабенятка",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "Показувати прапори гордості цілий рік",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "Якщо увімкнено, жабенятка з прапорами гордості існуватимуть цілий рік, а не тільки в червні"
+  "text.autoconfig.ribbits-1_21_10.title": "Жабенятка",
+  "text.autoconfig.ribbits-1_21_10.option.general": "Загальні",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "Показувати прапори гордості цілий рік",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "Якщо увімкнено, жабенятка з прапорами гордості існуватимуть цілий рік, а не тільки в червні",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "Вимкнути прапори гордості в Китаї",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "Якщо увімкнено, жабенятка з прапорами гордості вимикаються, коли гра, ймовірно, запущена в Китаї.",
+  "text.autoconfig.ribbits-1_21_10.option.network": "Мережа",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "Необов'язковий проксі для перевірки даних про прихильників.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "Адреса проксі",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "Необов'язкова адреса проксі, яку Ribbits використовує для перевірки даних про прихильників.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "Порт проксі",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "Необов'язковий порт проксі, який Ribbits використовує для перевірки даних про прихильників.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "Ім'я користувача проксі",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "Необов'язкове ім'я користувача проксі, яке Ribbits використовує для перевірки даних про прихильників.",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "Пароль проксі",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "Необов'язковий пароль проксі, який Ribbits використовує для перевірки даних про прихильників."
 }

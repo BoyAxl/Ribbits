@@ -1,3 +1,48 @@
+# Ribbits Fabric 26.2.x - 1.0.4
+
+## 🚀 Minecraft 26.2
+
+- ⬆️ Ported Ribbits to **Fabric for Minecraft 26.2**.
+- 🧩 YUNG's API is no longer a separate download. The part Ribbit villages need is included, with credit.
+- 💾 Villages saved by the 26.1.x versions still load.
+
+## 🏡 Ribbit Villages
+
+- 🐸 Houses and paths now stay inside the swamp and near the height of the village center.
+- 🔁 When a village comes out too small, other layouts are tried on the same site and the best one is kept.
+- 🎣 Merchant and Fisherman houses get priority when a layout is missing them.
+- 🌳 Trees no longer generate against houses and paths, so doors stay clear.
+
+These village changes only apply to newly generated chunks.
+
+## 🧺 Fixes
+
+- 📖 Mossy oak stairs, slabs, fences, fence gates, and doors now unlock in the recipe book when you get mossy oak planks.
+- 🌐 Fixed the Simplified Chinese translation, which did not load.
+- 🧱 Block names in the inventory now use the selected language instead of always English.
+- 🗣️ Translated the config screen into every language the mod supports.
+- 🔗 Support links now point to this port instead of the original mod.
+
+# Ribbits Fabric 26.1.x - 1.0.3
+
+- 🔗 Switched to the official YUNG's API for Fabric 26.1.2, which became a required dependency.
+
+# Ribbits Fabric 26.1.x - 1.0.2
+
+## 🌙 Cozy Nights
+
+- 🛏️ Ribbits look for a free bed at night, or wait on an indoor carpet when there is none.
+- 💤 Added resting poses, including variants for rain, Fisherman Ribbits, and Pride Ribbits.
+- 🚪 Ribbits only open and close the doors on their path.
+- 🧭 Improved how they get around boats, other Ribbits, and blocked paths.
+
+## 🎉 Village Life
+
+- 🌈 Pride Ribbits can gather and parade around their village.
+- ✨ Sorcerers can cast their magic while resting, and their spell particles glow.
+- 🎣 Fisherman Ribbits can be pushed around normally while fishing.
+- 🐸 Ribbits roam closer to their village during the day.
+
 # Ribbits Fabric 26.1.x - 1.0.0
 
 ## 🐸 Tiny Frog Villages

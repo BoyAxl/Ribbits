@@ -36,7 +36,7 @@ public class RegisterHelper {
 
     public static Supplier<Block> blockWithItem(String name, Supplier<Block> factory) {
         Supplier<Block> block = block(name, factory);
-        item(name, () -> new BlockItem(block.get(), new Item.Properties().setId(itemKey(name))));
+        item(name, () -> new BlockItem(block.get(), new Item.Properties().setId(itemKey(name)).useBlockDescriptionPrefix()));
         return block;
     }
 

@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public class ItemModule {
     public static final Supplier<Item> GIANT_LILYPAD = RegisterHelper.item("giant_lilypad", () -> new PlaceOnWaterBlockItem(
             BlockModule.GIANT_LILYPAD.get(),
-            new Item.Properties().setId(RegisterHelper.itemKey("giant_lilypad"))
+            new Item.Properties().setId(RegisterHelper.itemKey("giant_lilypad")).useBlockDescriptionPrefix()
     ));
 
     public static final Supplier<Item> RIBBIT_NITWIT_SPAWN_EGG = RegisterHelper.item("ribbit_nitwit_spawn_egg",

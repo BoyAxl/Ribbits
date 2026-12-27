@@ -36,9 +36,22 @@
   "subtitles.music.ribbit.guitar": "呱呱：弹奏吉他",
   "subtitles.music.ribbit.maraca": "玩家：摇响沙锤",
 
-  "text.autoconfig.ribbits-fabric-1_21_1.title": "呱呱",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear": "全年展示骄傲旗帜",
-  "text.autoconfig.ribbits-fabric-1_21_1.option.general.prideFlagAllYear.@Tooltip": "如果启用，骄傲呱呱将全年出现，而不是仅在六月出现"
+  "text.autoconfig.ribbits-1_21_10.title": "呱呱",
+  "text.autoconfig.ribbits-1_21_10.option.general": "常规",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear": "全年展示骄傲旗帜",
+  "text.autoconfig.ribbits-1_21_10.option.general.prideFlagAllYear.@Tooltip": "如果启用，骄傲呱呱将全年出现，而不是仅在六月出现",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN": "在中国禁用骄傲旗帜",
+  "text.autoconfig.ribbits-1_21_10.option.general.disablePrideFlagCN.@Tooltip": "如果启用，当检测到客户端位于中国时，将禁用骄傲呱呱。",
+  "text.autoconfig.ribbits-1_21_10.option.network": "网络",
+  "text.autoconfig.ribbits-1_21_10.option.network.@Tooltip": "用于检查赞助者数据的可选代理。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost": "代理主机",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyHost.@Tooltip": "呱呱检查赞助者数据时使用的可选代理主机。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort": "代理端口",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPort.@Tooltip": "呱呱检查赞助者数据时使用的可选代理端口。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername": "代理用户名",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyUsername.@Tooltip": "呱呱检查赞助者数据时使用的可选代理用户名。",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword": "代理密码",
+  "text.autoconfig.ribbits-1_21_10.option.network.proxyPassword.@Tooltip": "呱呱检查赞助者数据时使用的可选代理密码。",
 
   "ribbits.options.supporter_hat_button": "呱呱模组赞助者帽子"
 }
