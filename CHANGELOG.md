@@ -1,3 +1,12 @@
+# Ribbits Fabric 26.2.x - 1.0.5
+
+## 🌙 Cozy Nights
+
+- 🛏️ Ribbits that get stuck on the way to a bed or carpet now step away and try again, instead of standing still until dawn.
+- ⏱️ Beds and carpets a Ribbit could not reach can be tried again after a minute once a path opens, instead of being ruled out for the whole night.
+- 🪷 Ribbits no longer get trapped underwater below lily pads.
+- 🌿 Ribbits no longer hang from vines all night.
+
 # Ribbits Fabric 26.2.x - 1.0.4
 
 ## 🚀 Minecraft 26.2

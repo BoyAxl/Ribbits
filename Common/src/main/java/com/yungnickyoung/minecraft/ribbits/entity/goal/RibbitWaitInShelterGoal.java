@@ -107,6 +107,15 @@ public class RibbitWaitInShelterGoal extends Goal {
             return;
         }
 
+        if (this.ribbit.consumeStuckShelterPath(waitPosition)) {
+            this.ribbit.handleNightShelterWaitPathFailed();
+            this.nextPathAttemptTick = this.ribbit.tryDetourFromStuckPosition(targetPosition, speed)
+                    ? this.ribbit.getNavigationEntityBlockerDetourUntilTick()
+                    : this.ribbit.tickCount + PATH_RETRY_TICKS;
+            this.clearProgressTracking();
+            return;
+        }
+
         if (this.ribbit.tickCount < this.nextPathAttemptTick) {
             return;
         }
@@ -121,6 +130,7 @@ public class RibbitWaitInShelterGoal extends Goal {
         }
 
         this.startProgressTracking(targetPosition);
+        this.ribbit.trackShelterPath(waitPosition);
     }
 
     private void trackProgress(BlockPos waitPosition, Vec3 targetPosition, double speed) {

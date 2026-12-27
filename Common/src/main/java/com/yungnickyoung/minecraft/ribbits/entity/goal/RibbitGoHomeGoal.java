@@ -120,6 +120,15 @@ public class RibbitGoHomeGoal extends Goal {
             return;
         }
 
+        if (this.ribbit.consumeStuckShelterPath(homePosition)) {
+            this.ribbit.handleShelterPathFailed(homePosition);
+            this.nextPathAttemptTick = this.ribbit.tryDetourFromStuckPosition(navigationTarget, speed)
+                    ? this.ribbit.getNavigationEntityBlockerDetourUntilTick()
+                    : this.ribbit.tickCount + PATH_RETRY_TICKS;
+            this.clearProgressTracking();
+            return;
+        }
+
         if (this.ribbit.tickCount < this.nextPathAttemptTick) {
             return;
         }
@@ -135,6 +144,7 @@ public class RibbitGoHomeGoal extends Goal {
 
         this.startProgressTracking(navigationTarget);
         this.ribbit.handleShelterPathStarted(homePosition);
+        this.ribbit.trackShelterPath(homePosition);
     }
 
     private boolean isHomeReached(BlockPos homePosition) {

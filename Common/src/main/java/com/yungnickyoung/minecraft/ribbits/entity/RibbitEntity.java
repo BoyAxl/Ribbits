@@ -100,6 +100,7 @@ public class RibbitEntity extends AgeableMob implements
     private static final int SHELTER_PATH_RETRY_MIN_TICKS = 40;
     private static final int SHELTER_PATH_RETRY_JITTER_TICKS = 40;
     private static final int SHELTER_PATH_RETRY_MAX_TICKS = 400;
+    private static final int SHELTER_PATH_BLOCK_REOPEN_TICKS = 1200;
     private static final int BED_HOME_MAX_PATH_FAILURES = 3;
     private static final int BED_HOME_UPPER_BUNK_MAX_PATH_FAILURES = 6;
     private static final int AUTOMATIC_BED_HOME_MAX_DISTANCE = 128;
@@ -125,6 +126,8 @@ public class RibbitEntity extends AgeableMob implements
     private static final double NAVIGATION_ENTITY_BLOCKER_CONTACT_MARGIN = 0.25D;
     private static final double NAVIGATION_ENTITY_BLOCKER_VERTICAL_MARGIN = 0.1D;
     private static final int NAVIGATION_ENTITY_BLOCKER_DETOUR_TICKS = 300;
+    // Must stay well below SHELTER_PATH_RETRY_MAX_TICKS, or the failure count expires between attempts.
+    private static final int STUCK_DETOUR_TICKS = 100;
     private static final int NAVIGATION_ENTITY_BLOCKER_MAX_DETOURS = 3;
     private static final int NAVIGATION_ENTITY_BLOCKER_RANDOM_RANGE = 8;
     private static final int NAVIGATION_ENTITY_BLOCKER_RANDOM_VERTICAL_RANGE = 3;
@@ -236,6 +239,10 @@ public class RibbitEntity extends AgeableMob implements
     private String navigationEntityBlockerContext;
     private int navigationEntityBlockerDetourCycles;
     private int navigationEntityBlockerDetourUntilTick;
+    @Nullable
+    private BlockPos shelterPathTarget;
+    @Nullable
+    private BlockPos stuckShelterPathRetryTarget;
     private boolean lastNightShelterWaitPathCanReach;
     private boolean lastNightShelterWaitPathProgressive;
     private boolean lastNightCommunityAnchorPathCanReach;
@@ -650,8 +657,8 @@ public class RibbitEntity extends AgeableMob implements
         this.scheduleNextBedHomeSearch();
         BedHomeSearchResult bedHome = this.findNearbyBedHomeSlot();
         Optional<BedHomePathSelection> selectedBedHome = bedHome.selectedHome();
-        if (selectedBedHome.isEmpty() && retryingLocalNightShelterWait) {
-            selectedBedHome = this.findReopenableBlockedBedHomeSlot();
+        if (selectedBedHome.isEmpty()) {
+            selectedBedHome = this.findReopenableBlockedBedHomeSlot(retryingLocalNightShelterWait);
         }
 
         if (selectedBedHome.isPresent()) {
@@ -669,8 +676,8 @@ public class RibbitEntity extends AgeableMob implements
             }
 
             this.updateNightShelterWaitTarget();
-            if (!this.hasActiveNightShelterWait() && retryingLocalNightShelterWait) {
-                this.updateReopenableNightShelterWaitTarget();
+            if (!this.hasActiveNightShelterWait()) {
+                this.updateReopenableNightShelterWaitTarget(retryingLocalNightShelterWait);
             }
 
             if (this.hasActiveNightShelterWait()) {
@@ -932,8 +939,8 @@ public class RibbitEntity extends AgeableMob implements
         return Optional.empty();
     }
 
-    private void updateReopenableNightShelterWaitTarget() {
-        Optional<BlockPos> waitPosition = this.findReopenableNightShelterWaitPosition();
+    private void updateReopenableNightShelterWaitTarget(boolean ignoreBlockTime) {
+        Optional<BlockPos> waitPosition = this.findReopenableNightShelterWaitPosition(ignoreBlockTime);
         if (waitPosition.isEmpty()) {
             return;
         }
@@ -942,9 +949,9 @@ public class RibbitEntity extends AgeableMob implements
         this.nightShelterWaitReached = false;
     }
 
-    private Optional<BlockPos> findReopenableNightShelterWaitPosition() {
+    private Optional<BlockPos> findReopenableNightShelterWaitPosition(boolean ignoreBlockTime) {
         List<BlockPos> blockedCarpets = this.unreachableNightShelterWaitRetries.entrySet().stream()
-                .filter(entry -> entry.getValue().isBlockedForNight())
+                .filter(entry -> entry.getValue().isReopenable(this.tickCount, ignoreBlockTime))
                 .map(Map.Entry::getKey)
                 .filter(this::isAvailableNightShelterWaitCarpet)
                 .sorted(Comparator.comparingDouble(pos -> pos.distSqr(this.blockPosition())))
@@ -972,7 +979,7 @@ public class RibbitEntity extends AgeableMob implements
             }
 
             if (this.canReopenSoftPathRetry(target, retry, path, progressivePath)) {
-                this.unreachableNightShelterWaitRetries.remove(target);
+                retry.reopen(this.tickCount, NIGHT_SHELTER_WAIT_MAX_PATH_FAILURES);
                 this.lastNightShelterWaitPathCanReach = path.canReach();
                 this.lastNightShelterWaitPathProgressive = progressivePath;
                 return Optional.of(target.immutable());
@@ -1400,7 +1407,7 @@ public class RibbitEntity extends AgeableMob implements
     }
 
     public boolean canUpdateNightShelterNavigationNow() {
-        return !this.isUmbrellaFalling() && (this.onGround() || this.isInLiquid());
+        return !this.isUmbrellaFalling() && (this.onGround() || this.isInLiquid() || this.onClimbable());
     }
 
     private boolean canUpdateGroundNavigationNow() {
@@ -1413,6 +1420,8 @@ public class RibbitEntity extends AgeableMob implements
     }
 
     public void handleNightShelterWaitPathFailed() {
+        this.shelterPathTarget = null;
+        this.stuckShelterPathRetryTarget = null;
         if (this.nightShelterWaitPosition != null) {
             this.markNightShelterWaitPathRetry(this.nightShelterWaitPosition);
         }
@@ -1606,6 +1615,7 @@ public class RibbitEntity extends AgeableMob implements
             return this.tryDetourAroundBlockingEntity(navigationTarget, targetDirection, context, speed);
         }
 
+        this.shelterPathTarget = null;
         this.getNavigation().stop();
         this.clearNavigationEntityBlockerDetour();
         return NavigationBlockerHandling.YIELDED;
@@ -1649,6 +1659,7 @@ public class RibbitEntity extends AgeableMob implements
             return NavigationBlockerHandling.NONE;
         }
 
+        this.shelterPathTarget = null;
         Entity blockingEntity = blocker.get();
         BlockPos targetKey = BlockPos.containing(navigationTarget);
         if (!targetKey.equals(this.navigationEntityBlockerTarget)
@@ -1750,6 +1761,45 @@ public class RibbitEntity extends AgeableMob implements
                 this,
                 NAVIGATION_ENTITY_BLOCKER_RANDOM_RANGE,
                 NAVIGATION_ENTITY_BLOCKER_RANDOM_VERTICAL_RANGE);
+    }
+
+    public void trackShelterPath(BlockPos target) {
+        this.shelterPathTarget = target.immutable();
+        if (this.getNavigation() instanceof RibbitPathNavigation ribbitNavigation) {
+            ribbitNavigation.gaveUp = false;
+        }
+    }
+
+    /**
+     * Whether vanilla gave up on the tracked shelter path because the Ribbit was not getting anywhere.
+     * That happens before the goals' own no-progress limit, so the failure would otherwise go unnoticed.
+     * The first time, the goal may path again right away: that alone gets a swimming Ribbit under low ceilings.
+     */
+    public boolean consumeStuckShelterPath(BlockPos target) {
+        boolean stuck = target.equals(this.shelterPathTarget)
+                && this.getNavigation() instanceof RibbitPathNavigation ribbitNavigation
+                && ribbitNavigation.gaveUp;
+        this.shelterPathTarget = null;
+        if (stuck && !target.equals(this.stuckShelterPathRetryTarget)) {
+            this.stuckShelterPathRetryTarget = target.immutable();
+            return false;
+        }
+
+        return stuck;
+    }
+
+    public boolean tryDetourFromStuckPosition(Vec3 navigationTarget, double speed) {
+        Vec3 detour = DefaultRandomPos.getPosAway(
+                this,
+                NAVIGATION_ENTITY_BLOCKER_RANDOM_RANGE,
+                NAVIGATION_ENTITY_BLOCKER_RANDOM_VERTICAL_RANGE,
+                navigationTarget);
+        if (detour == null || !this.getNavigation().moveTo(detour.x, detour.y, detour.z, speed)) {
+            return false;
+        }
+
+        this.navigationEntityBlockerDetourUntilTick = this.tickCount + STUCK_DETOUR_TICKS;
+        return true;
     }
 
     public boolean tickNavigationEntityBlockerDetour(double speed) {
@@ -1870,11 +1920,16 @@ public class RibbitEntity extends AgeableMob implements
     }
 
     public void handleShelterPathFailed(BlockPos homePosition) {
+        this.shelterPathTarget = null;
+        this.stuckShelterPathRetryTarget = null;
         if (this.level().isClientSide() || this.homePositionSetByPlayer) {
             return;
         }
 
         boolean blockedForNight = this.markBedHomePathRetry(homePosition);
+        if (blockedForNight) {
+            this.blockOtherBedHalf(homePosition);
+        }
 
         if (homePosition.equals(this.pendingBedHomePosition)) {
             if (!blockedForNight) {
@@ -1888,6 +1943,16 @@ public class RibbitEntity extends AgeableMob implements
         } else if (this.homePositionIsAutomaticBed && homePosition.equals(this.homePosition)) {
             this.trackAutomaticBedHomePathFailure(homePosition);
         }
+    }
+
+    /**
+     * Both halves of a bed are reached the same way, so there is no need to fail on each of them.
+     */
+    private void blockOtherBedHalf(BlockPos bedSlot) {
+        BlockPos head = this.getBedHomePoiPos(bedSlot);
+        this.getBedHomeSlotFromPoi(head, !bedSlot.equals(head))
+                .ifPresent(otherSlot -> this.getOrCreateShelterPathRetry(this.unreachableBedHomeRetries, otherSlot)
+                        .blockForNight(this.tickCount, otherSlot.distSqr(this.blockPosition())));
     }
 
     public void handleShelterPathStarted(BlockPos homePosition) {
@@ -2064,9 +2129,9 @@ public class RibbitEntity extends AgeableMob implements
         return this.resolveBedHomePathSelection(path, slotByApproach);
     }
 
-    private Optional<BedHomePathSelection> findReopenableBlockedBedHomeSlot() {
+    private Optional<BedHomePathSelection> findReopenableBlockedBedHomeSlot(boolean ignoreBlockTime) {
         List<BlockPos> blockedSlots = this.unreachableBedHomeRetries.entrySet().stream()
-                .filter(entry -> entry.getValue().isBlockedForNight())
+                .filter(entry -> entry.getValue().isReopenable(this.tickCount, ignoreBlockTime))
                 .map(Map.Entry::getKey)
                 .filter(this::isReopenableBlockedBedHomeSlot)
                 .sorted(Comparator.comparingDouble(pos -> pos.distSqr(this.blockPosition())))
@@ -2082,7 +2147,7 @@ public class RibbitEntity extends AgeableMob implements
             Optional<BedHomePathSelection> selection = this.findReopenableBlockedBedHomeSlotBatch(batchSlots);
             if (selection.isPresent()) {
                 BedHomePathSelection bedHome = selection.get();
-                this.unreachableBedHomeRetries.remove(bedHome.slot());
+                this.unreachableBedHomeRetries.get(bedHome.slot()).reopen(this.tickCount, BED_HOME_MAX_PATH_FAILURES);
                 return selection;
             }
         }
@@ -2998,6 +3063,20 @@ public class RibbitEntity extends AgeableMob implements
             return this.failuresWithoutProgress;
         }
 
+        /** Blocked targets may be tried again after a while, but only if a path to them now exists. */
+        private boolean isReopenable(int tickCount, boolean ignoreBlockTime) {
+            return this.blockedForNight
+                    && (ignoreBlockTime || tickCount - this.previousAttemptTick >= SHELTER_PATH_BLOCK_REOPEN_TICKS);
+        }
+
+        /** Allows a single attempt: another failure without progress blocks the target again. */
+        private void reopen(int tickCount, int maxFailures) {
+            this.previousAttemptTick = tickCount;
+            this.nextScheduledAttemptTick = tickCount;
+            this.failuresWithoutProgress = maxFailures - 1;
+            this.blockedForNight = false;
+        }
+
         private boolean isBlockedForNight() {
             return this.blockedForNight;
         }
@@ -3351,6 +3430,8 @@ public class RibbitEntity extends AgeableMob implements
     }
 
     private static class RibbitPathNavigation extends GroundPathNavigation {
+        private boolean gaveUp;
+
         private RibbitPathNavigation(Mob mob, Level level) {
             super(mob, level);
         }
@@ -3370,6 +3451,21 @@ public class RibbitEntity extends AgeableMob implements
             @Override
             protected boolean isAmphibious() {
                 return true;
+            }
+        }
+
+        /** Vanilla freezes the path while climbing, so a Ribbit held against a vine would never give up on it. */
+        @Override
+        protected boolean canUpdatePath() {
+            return super.canUpdatePath() || this.mob.onClimbable();
+        }
+
+        /** Covers both the stuck check and the per-node timeout, which vanilla does not expose. */
+        @Override
+        protected void doStuckDetection(@NotNull Vec3 mobPos) {
+            super.doStuckDetection(mobPos);
+            if (this.path == null) {
+                this.gaveUp = true;
             }
         }
 

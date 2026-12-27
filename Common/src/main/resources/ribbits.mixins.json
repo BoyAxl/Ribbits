@@ -5,6 +5,7 @@
   "mixins": [
     "accessor.BaseSpawnerAccessor",
     "accessor.DoorBlockAccessor",
+    "world.LilyPadBlockMixin",
     "world.TreeFeatureMixin",
     "yungsapi.BeardifierMixin",
     "yungsapi.accessor.SinglePoolElementAccessor"
