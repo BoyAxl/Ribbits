@@ -1,5 +1,7 @@
 package com.yungnickyoung.minecraft.ribbits.entity;
 
+import com.mojang.serialization.Codec;
+
 import com.yungnickyoung.minecraft.ribbits.data.RibbitData;
 import com.yungnickyoung.minecraft.ribbits.data.RibbitInstrument;
 import com.yungnickyoung.minecraft.ribbits.entity.goal.*;
@@ -397,20 +399,26 @@ public class RibbitEntity extends AgeableMob implements
         Optional<Integer> dayHomeX = valueInput.getInt("DayHomePosX");
         Optional<Integer> dayHomeY = valueInput.getInt("DayHomePosY");
         Optional<Integer> dayHomeZ = valueInput.getInt("DayHomePosZ");
-        boolean homeSetByPlayer = valueInput.getBooleanOr("HomePosSetByPlayer", false);
-        boolean automaticBedHome = valueInput.getBooleanOr("HomePosIsAutomaticBed", false);
+        Optional<Boolean> homeSetByPlayer = valueInput.read("HomePosSetByPlayer", Codec.BOOL);
+        Optional<Boolean> automaticBedHome = valueInput.read("HomePosIsAutomaticBed", Codec.BOOL);
+        BlockPos legacyDayHome = null;
 
         if (homeX.isPresent() && homeY.isPresent() && homeZ.isPresent()) {
             BlockPos savedHome = new BlockPos(homeX.get(), homeY.get(), homeZ.get());
-            if (homeSetByPlayer) {
+            if (homeSetByPlayer.orElse(false)) {
                 this.setHomePosition(savedHome, false, true, false);
-            } else if (automaticBedHome) {
+            } else if (automaticBedHome.orElse(false)) {
                 this.setHomePosition(savedHome, false, false, true);
+            } else if (homeSetByPlayer.isEmpty() && automaticBedHome.isEmpty()) {
+                // Older saves used the same field for spawn anchors and player-assigned homes.
+                legacyDayHome = savedHome;
             }
         }
 
         if (dayHomeX.isPresent() && dayHomeY.isPresent() && dayHomeZ.isPresent()) {
             this.setDayActivityHomePosition(new BlockPos(dayHomeX.get(), dayHomeY.get(), dayHomeZ.get()));
+        } else if (legacyDayHome != null) {
+            this.setDayActivityHomePosition(legacyDayHome);
         } else if (this.dayActivityHomePosition == null) {
             this.setDayActivityHomePosition(this.blockPosition());
         }
