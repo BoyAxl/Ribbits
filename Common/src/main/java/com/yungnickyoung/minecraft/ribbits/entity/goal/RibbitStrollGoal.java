@@ -85,19 +85,14 @@ public class RibbitStrollGoal extends RandomStrollGoal {
     @Nullable
     @Override
     protected Vec3 getPosition() {
-        Vec3 firstCandidate = null;
         for (int attempt = 0; attempt < OUTDOOR_TARGET_ATTEMPTS; attempt++) {
             Vec3 position = this.getRandomDayHomePosition();
-            if (firstCandidate == null) {
-                firstCandidate = position;
-            }
-
             if (this.ribbit.isStableOutdoorActivityPosition(BlockPos.containing(position))) {
                 return position;
             }
         }
 
-        return firstCandidate;
+        return null;
     }
 
     private Vec3 getRandomDayHomePosition() {
